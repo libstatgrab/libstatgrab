@@ -1910,6 +1910,7 @@ AC_CONFIG_FILES([	Makefile
 			src/Makefile src/libstatgrab/Makefile src/statgrab/Makefile src/saidar/Makefile
 			docs/Makefile docs/libstatgrab/Makefile docs/statgrab/Makefile docs/saidar/Makefile
 			tests/Makefile tests/testlib/Makefile tests/single_threaded/Makefile tests/multi_threaded/Makefile
+			tests/unity/Makefile
 			examples/Makefile
 			libstatgrab.pc src/statgrab/statgrab-make-mrtg-config src/statgrab/statgrab-make-mrtg-index])
 
