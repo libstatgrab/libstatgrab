@@ -7,7 +7,7 @@
  * statistics files are served from memory or fail with EMFILE.  The
  * scenarios follow GHSA-p29q-x496-4gjf and GHSA-89gf-hjq6-43hf.
  *
- * Linux only, as it fakes /proc/net/dev and /proc/diskstats; exits 77
+ * Linux only, as it fakes /proc/net/dev, /proc/diskstats and /proc/stat; exits 77
  * (skipped) elsewhere.
  */
 
@@ -59,7 +59,10 @@ __wrap_fopen(const char *path, const char *mode) {
 struct component {
 	const char *name;
 	const char *path;
+	int multi; /* several items (MULTI_COMP_DIFF) or one (EASY_COMP_DIFF) */
 	void (*serve)(size_t items, unsigned long long bump);
+	/* a refresh that fails after storing part of its data, or NULL */
+	void (*serve_broken)(unsigned long long bump);
 	void *(*diff)(size_t *entries);
 	unsigned long long (*value)(const void *stats, size_t i);
 	unsigned long long unit; /* one step of a served counter */
@@ -99,6 +102,21 @@ serve_disk(size_t items, unsigned long long bump) {
 	fake = FAKE_SERVE;
 }
 
+/* only the first line counts, items is always 1 */
+static void
+serve_cpu(size_t items, unsigned long long bump) {
+	(void)items;
+	snprintf(fake_data, sizeof(fake_data), "cpu  %llu 0 0 0 0\nintr 0\n", 1000 + bump);
+	fake = FAKE_SERVE;
+}
+
+/* the cpu line is stored before the intr line fails to parse */
+static void
+serve_cpu_broken(unsigned long long bump) {
+	snprintf(fake_data, sizeof(fake_data), "cpu  %llu 0 0 0 0\nintr x\n", 1000 + bump);
+	fake = FAKE_SERVE;
+}
+
 static void *
 diff_net(size_t *entries) {
 	return sg_get_network_io_stats_diff(entries);
@@ -107,6 +125,16 @@ diff_net(size_t *entries) {
 static void *
 diff_disk(size_t *entries) {
 	return sg_get_disk_io_stats_diff(entries);
+}
+
+static void *
+diff_cpu(size_t *entries) {
+	return sg_get_cpu_stats_diff(entries);
+}
+
+static unsigned long long
+value_cpu(const void *stats, size_t i) {
+	return ((const sg_cpu_stats *)stats)[i].user;
 }
 
 static unsigned long long
@@ -120,9 +148,10 @@ value_disk(const void *stats, size_t i) {
 }
 
 static const struct component components[] = {
-	{ "network_io", "/proc/net/dev", serve_net, diff_net, value_net, 1 },
+	{ "network_io", "/proc/net/dev", 1, serve_net, NULL, diff_net, value_net, 1 },
 	/* disk counters are 512 byte sectors */
-	{ "disk_io", "/proc/diskstats", serve_disk, diff_disk, value_disk, 512 },
+	{ "disk_io", "/proc/diskstats", 1, serve_disk, NULL, diff_disk, value_disk, 512 },
+	{ "cpu", "/proc/stat", 0, serve_cpu, serve_cpu_broken, diff_cpu, value_cpu, 1 },
 };
 
 static int failures;
@@ -130,7 +159,7 @@ static int failures;
 enum want_kind { WANT_FAILURE, WANT_TOTALS, WANT_DELTA };
 
 /*
- * one diff call: WANT_FAILURE expects NULL with SG_ERROR_OPEN, WANT_TOTALS
+ * one diff call: WANT_FAILURE expects NULL with an error, WANT_TOTALS
  * the served counters of bump, WANT_DELTA a difference of one step for
  * each of want_entries items
  */
@@ -148,7 +177,7 @@ check(const struct component *c, const char *step, enum want_kind want,
 	err = sg_get_error();
 
 	if( WANT_FAILURE == want )
-		bad = NULL != stats || 0 != entries || SG_ERROR_OPEN != err;
+		bad = NULL != stats || 0 != entries || SG_ERROR_NONE == err;
 	else {
 		bad = entries != want_entries || SG_ERROR_NONE != err ||
 		      ( entries > 0 && NULL == stats );
@@ -166,6 +195,8 @@ check(const struct component *c, const char *step, enum want_kind want,
 /* 15 -> 0 -> 1 -> 1 items, all refreshes successful */
 static void
 scenario_count_changes(const struct component *c) {
+	if( !c->multi )
+		return;
 	c->serve(15, 0); check(c, "15 items, first call", WANT_TOTALS, 15, 0);
 	c->serve(15, 1); check(c, "15 items", WANT_DELTA, 15, 0);
 	c->serve(0, 0);  check(c, "0 items", WANT_DELTA, 0, 0);
@@ -174,20 +205,35 @@ scenario_count_changes(const struct component *c) {
 }
 
 /*
- * a failed refresh is reported as an error; the previous sample is lost,
- * so the next call returns totals
+ * a failed refresh is reported as an error and keeps the previous sample,
+ * so the next call returns the delta over both intervals
  */
 static void
 scenario_failed_refresh(const struct component *c) {
-	c->serve(15, 0);  check(c, "first call", WANT_TOTALS, 15, 0);
-	c->serve(15, 1);  check(c, "before failure", WANT_DELTA, 15, 0);
+	size_t n = c->multi ? 15 : 1;
+
+	c->serve(n, 0);   check(c, "first call", WANT_TOTALS, n, 0);
+	c->serve(n, 1);   check(c, "before failure", WANT_DELTA, n, 0);
 	fake = FAKE_FAIL; check(c, "refresh fails", WANT_FAILURE, 0, 0);
-	c->serve(15, 2);  check(c, "after failure", WANT_TOTALS, 15, 2);
+	c->serve(n, 2);   check(c, "after failure", WANT_DELTA, n, 0);
+}
+
+/* a refresh failing halfway must not leave half a sample to diff against */
+static void
+scenario_partial_refresh(const struct component *c) {
+	if( NULL == c->serve_broken )
+		return;
+	c->serve(1, 0);      check(c, "first call", WANT_TOTALS, 1, 0);
+	c->serve(1, 1);      check(c, "before failure", WANT_DELTA, 1, 0);
+	c->serve_broken(5);  check(c, "refresh fails halfway", WANT_FAILURE, 0, 0);
+	c->serve(1, 2);      check(c, "after failure", WANT_DELTA, 1, 0);
 }
 
 /* GHSA-p29q-x496-4gjf: the first diff fails, the next finds one item */
 static void
 scenario_first_refresh_fails(const struct component *c) {
+	if( !c->multi )
+		return;
 	fake = FAKE_FAIL; check(c, "first call fails", WANT_FAILURE, 0, 0);
 	c->serve(1, 0);   check(c, "1 item", WANT_TOTALS, 1, 0);
 	c->serve(1, 1);   check(c, "1 item again", WANT_DELTA, 1, 0);
@@ -196,7 +242,8 @@ scenario_first_refresh_fails(const struct component *c) {
 int
 main(void) {
 	void (*const scenarios[])(const struct component *) = {
-		scenario_count_changes, scenario_failed_refresh, scenario_first_refresh_fails
+		scenario_count_changes, scenario_failed_refresh, scenario_partial_refresh,
+		scenario_first_refresh_fails
 	};
 	size_t s, i;
 	int status, failed = 0;
