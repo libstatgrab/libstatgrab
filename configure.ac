@@ -1581,7 +1581,7 @@ AC_MSG_RESULT($ac_cv_enable_examples)
 # Check if user wants to make and install manpages
 # XXX split between make and install
 AC_ARG_ENABLE(man,
-[  --enable-man            enable building/installation of manpages (default in maintainer-mode)
+[  --enable-man            enable building/installation of manpages using asciidoctor (default in maintainer-mode)
   --disable-man           disable building/installation of manpages (default in all other cases)],
 	[ENABLE_BUILD_MANPAGES="${enableval}"],
 	[
@@ -1592,42 +1592,62 @@ AC_ARG_ENABLE(man,
 	]
 )
 
-AM_CONDITIONAL(BUILD_MANPAGES, false)
-AM_CONDITIONAL(MANPAGES, true)
-AS_IF(	[test "x${ENABLE_BUILD_MANPAGES}" = "xno"],
+dnl BUILD_MANPAGES: man pages (and HTML) can be generated from the AsciiDoc
+dnl sources; MANPAGES: man pages get installed, generated or prebuilt (tarball)
+AC_ARG_VAR([ASCIIDOCTOR], [Asciidoctor (2.0 or later) to build man pages and HTML])
+build_manpages=no
+install_manpages=no
+AS_IF(	[test "x${ENABLE_BUILD_MANPAGES}" != "xno"],
 	[
-		AM_CONDITIONAL(BUILD_MANPAGES, false)
-		AM_CONDITIONAL(MANPAGES, false)
-	],
-	[
-		dnl check if whether docbook is available
-		AC_MSG_CHECKING([for applicable docbook2man])
-		AC_PATH_PROGS_FEATURE_CHECK([docbook2man_prog], [docbook2x-man docbook2man], [
-			output=`$ac_path_docbook2man_prog --help 2>/dev/null | grep "Convert DocBook XML documents to man pages"`
-			AS_IF([test -n "$output"], [
-				ac_path_docbook2man_prog_found=:
-				ac_cv_path_docbook2man_prog="$ac_path_docbook2man_prog"
+		asciidoctor_preset=${ASCIIDOCTOR:+yes}
+		AC_PATH_PROG([ASCIIDOCTOR], [asciidoctor], [none])
+		dnl a preset ASCIIDOCTOR is taken as is, so check what is there
+		AS_IF(	[test "x$ASCIIDOCTOR" != "xnone"],
+			[
+				AC_MSG_CHECKING([whether $ASCIIDOCTOR is Asciidoctor 2.0 or later])
+				asciidoctor_version=`"$ASCIIDOCTOR" --version 2>/dev/null | sed -n 's/^Asciidoctor \([[0-9]][[0-9.]]*\) .*/\1/p'`
+				AS_CASE([$asciidoctor_version],
+					[[[2-9]].*|[[1-9]][[0-9]].*],
+					[
+						dnl and that its manpage converter works (headings quoted, m4 knows a NAME macro)
+						AS_IF(	[printf '= t(1)\n:doctype: manpage\n\n== [NAME]\n\nt - t\n\n== [DESCRIPTION]\n\nt\n' \
+								| "$ASCIIDOCTOR" -b manpage -o - - 2>/dev/null | grep '^\.TH "T" "1"' >/dev/null],
+							[asciidoctor_usable=yes],
+							[asciidoctor_usable=no])
+					],
+					[asciidoctor_usable=no])
+				AS_IF(	[test "x$asciidoctor_usable" = "xyes"],
+					[AC_MSG_RESULT([yes, $asciidoctor_version])],
+					[
+						AC_MSG_RESULT([no${asciidoctor_version:+, $asciidoctor_version}])
+						AS_IF(	[test "x$asciidoctor_preset" = "xyes" -o "x${ENABLE_BUILD_MANPAGES}" = "xyes"],
+							[AC_MSG_ERROR([ASCIIDOCTOR=$ASCIIDOCTOR is not a usable Asciidoctor 2.0 or later])])
+						AC_MSG_WARN([ignoring $ASCIIDOCTOR, it is not a usable Asciidoctor 2.0 or later])
+						ASCIIDOCTOR=none
+					])
 			])
-		], [
-			docbook2man_prog="none"
-			ac_cv_path_docbook2man_prog="none"
-		])
-		AC_MSG_RESULT($ac_cv_path_docbook2man_prog)
-		AS_IF(	[test "x${ENABLE_BUILD_MANPAGES}" = "xyes" -a "x$ac_cv_path_docbook2man_prog" = "xnone"],
+		AS_IF(	[test "x$ASCIIDOCTOR" != "xnone"],
 			[
-				AC_MSG_ERROR([Want manpages to be built but have no docbook2man])
+				build_manpages=yes
+				install_manpages=yes
+				AC_MSG_NOTICE([enabling build of manpages using $ASCIIDOCTOR])
 			],
-			[test "x$ac_cv_path_docbook2man_prog" != "xnone"],
+			[test "x${ENABLE_BUILD_MANPAGES}" = "xyes"],
 			[
-				AM_CONDITIONAL(BUILD_MANPAGES, true)
-				AM_CONDITIONAL(MANPAGES, true)
-				DOCBOOK2MAN="$ac_cv_path_docbook2man_prog"
-				AC_SUBST(DOCBOOK2MAN)
-				AC_MSG_NOTICE([enabling build of manpages using $DOCBOOK2MAN])
+				AC_MSG_ERROR([Want manpages to be built but have no asciidoctor])
+			],
+			[test -f "$srcdir/docs/libstatgrab/libstatgrab.3"],
+			[
+				install_manpages=yes
+			],
+			[
+				AC_MSG_WARN([neither asciidoctor nor prebuilt manpages found, disabling manpages])
 			]
 		)
 	]
 )
+AM_CONDITIONAL(BUILD_MANPAGES, [test "x$build_manpages" = "xyes"])
+AM_CONDITIONAL(MANPAGES, [test "x$install_manpages" = "xyes"])
 
 # Check if user wants to make tests
 AC_ARG_ENABLE(tests,

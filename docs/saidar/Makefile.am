@@ -1,19 +1,13 @@
 # Makefile for libstatgrab/docs/saidar
 # https://libstatgrab.org/
 
+doc_subdir =	saidar
+doc_sources =	saidar.adoc
+
 if MANPAGES
 if SAIDAR
-man_MANS = saidar.1
+dist_man1_MANS = $(doc_sources:.adoc=.1)
+endif
 endif
 
-EXTRA_DIST = $(man_MANS)
-endif
-
-if BUILD_MANPAGES
-MAINTAINERCLEANFILES= $(man_MANS)
-
-.xml.1:
-	$(DOCBOOK2MAN) -N --symlinks --string-param \
-		header-3="`git log --no-show-signature -1 --format='%ad' --date=short $<`" \
-		$<
-endif
+include $(top_srcdir)/docs/docs.am
