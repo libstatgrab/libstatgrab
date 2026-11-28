@@ -7,7 +7,7 @@ AC_DEFUN([MP_WITH_CURSES], [
   mp_save_LIBS="$LIBS"
   mp_save_CPPFLAGS="$CPPFLAGS"
   CURSES_LIB=""
-  define([testcode], [chtype a; int b=A_STANDOUT, c=KEY_LEFT; initscr(); addchnstr(&a, b); move(b,c);])
+  m4_pushdef([testcode], [chtype a; int b=A_STANDOUT, c=KEY_LEFT; initscr(); addchnstr(&a, b); move(b,c);])
 
   AS_IF([test "x$with_ncurses" != "xno"], [
     AC_CACHE_CHECK([for working ncurses], mp_cv_ncurses, [
@@ -55,4 +55,5 @@ AC_DEFUN([MP_WITH_CURSES], [
   SAIDARLIBS="$SAIDARLIBS $CURSES_LIB"
   LIBS="$mp_save_LIBS"
   CPPFLAGS="$mp_save_CPPFLAGS"
+  m4_popdef([testcode])dnl
 ])dnl

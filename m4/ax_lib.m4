@@ -17,8 +17,8 @@ dnl   run, the default (default: check) is taken
 AC_DEFUN([AX_CHECK_WITH_LIB],
 [
   dnl AC_REQUIRE(AC_PROG_SED)dnl
-  define([Name],[patsubst(translit([$1],[./+-], [____]),[_*$])])
-  define([NAME],[patsubst(translit([$1],[abcdefghijklmnopqrstuvwxyz./+-],
+  m4_pushdef([Name],[patsubst(translit([$1],[./+-], [____]),[_*$])])
+  m4_pushdef([NAME],[patsubst(translit([$1],[abcdefghijklmnopqrstuvwxyz./+-],
                                         [ABCDEFGHIJKLMNOPQRSTUVWXYZ____]),[_*$])])
   AC_CACHE_CHECK([if lib[]$1 is wanted], [ax_cv_with_lib[]Name], [
     ifelse([], [$2], [ax_with_lib[]Name[]_default="check"], [ax_with_lib[]Name[]_default="$2"])
@@ -47,6 +47,8 @@ AC_DEFUN([AX_CHECK_WITH_LIB],
     )
     AS_IF([test "x${ax_with_lib[]Name[]_prefix}" != "x"], [ax_cv_with_lib[]Name[]_prefix="${ax_with_lib[]Name[]_prefix}"], [ax_cv_with_lib[]Name[]_prefix="no"])
   ])
+  m4_popdef([NAME])dnl
+  m4_popdef([Name])dnl
 ])
 
 dnl AX_CHECK_LIB_COMPILE(name, dependencies, function, [includes])
@@ -58,8 +60,8 @@ dnl if succeeds, found_[]name is set
 
 AC_DEFUN([AX_CHECK_LIB_COMPILE],
 [
-  define([Name],[patsubst(translit([$1],[./+-], [____]),[_*$])])
-  define([testcode], ifelse(x"regexp([$3], [[^a-zA-Z_]])", x"-1", [void *p = &$3], [$3]))
+  m4_pushdef([Name],[patsubst(translit([$1],[./+-], [____]),[_*$])])
+  m4_pushdef([testcode], ifelse(x"regexp([$3], [[^a-zA-Z_]])", x"-1", [void *p = &$3], [$3]))
 
   AX_APPEND_TO_VAR([LIBS], ${Name[]_LIBS})
 
@@ -71,6 +73,8 @@ found_[]Name[]="yes"],
     [AC_MSG_RESULT([no])]
   )
   LIBS="${ax_safe_libs}"
+  m4_popdef([testcode])dnl
+  m4_popdef([Name])dnl
 ])
 
 dnl _AX_DEFAULT_LINKEXT_REQUIREMENTS
@@ -120,18 +124,19 @@ AC_DEFUN([AX_CHECK_LIB_FLAGS],
   AC_REQUIRE([PKG_PROG_PKG_CONFIG])
   AC_REQUIRE([_AX_DEFAULT_LINKEXT_REQUIREMENTS])
 
-  define([libtitle], m4_car($1))
-  define([libfiles], [m4_ifnblank(m4_cdr($1),m4_cdr($1),libtitle)])
+  m4_pushdef([libtitle], m4_car($1))
+  m4_pushdef([libfiles], [m4_ifnblank(m4_cdr($1),m4_cdr($1),libtitle)])
 
   AX_CHECK_WITH_LIB(libtitle,[check])
 
-  define([Name],[patsubst(translit(libtitle,[./+-], [____]),[_*$])])
-  define([NAME],[patsubst(translit(libtitle,[abcdefghijklmnopqrstuvwxyz./+-],
+  m4_pushdef([Name],[patsubst(translit(libtitle,[./+-], [____]),[_*$])])
+  m4_pushdef([NAME],[patsubst(translit(libtitle,[abcdefghijklmnopqrstuvwxyz./+-],
                                             [ABCDEFGHIJKLMNOPQRSTUVWXYZ____]),[_*$])])
 
-  define([header_file], [regexp([$4], [.*include[ 	]+["<]\([^">]+\)[">].*], [\1])])
+  m4_pushdef([header_file], [regexp([$4], [.*include[ 	]+["<]\([^">]+\)[">].*], [\1])])
 
-  define([search_path], [_AX_SEARCH_PATH(Name)])
+  m4_pushdef([search_path], [_AX_SEARCH_PATH(Name)])
+  m4_pushdef([libfnm])dnl
 
   AS_IF(
     [test "x${ax_with_lib[]Name[]}" != "xno"],
@@ -267,4 +272,11 @@ AC_DEFUN([AX_CHECK_LIB_FLAGS],
       HAVE_LIB[]NAME=
     ]
   )
+  m4_popdef([libfnm])dnl
+  m4_popdef([search_path])dnl
+  m4_popdef([header_file])dnl
+  m4_popdef([NAME])dnl
+  m4_popdef([Name])dnl
+  m4_popdef([libfiles])dnl
+  m4_popdef([libtitle])dnl
 ])
