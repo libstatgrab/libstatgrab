@@ -202,6 +202,27 @@ test_diff_grow_across_word_boundary(void) {
 	TEST_ASSERT_EQUAL_UINT64(140 - 50, find_item(diff, "if40")->value);
 }
 
+/* duplicate keys pair in order, k-th with k-th, each one diffed once */
+static void
+test_diff_duplicate_keys_pair_in_order(void) {
+	test_item *items;
+
+	cur = make_items(0, 2, 0);
+	last = make_items(0, 2, 0);
+	items = VECTOR_DATA(cur);
+	strcpy(items[0].name, "dup"); items[0].value = 100;
+	strcpy(items[1].name, "dup"); items[1].value = 200;
+	items = VECTOR_DATA(last);
+	strcpy(items[0].name, "dup"); items[0].value = 10;
+	strcpy(items[1].name, "dup"); items[1].value = 20;
+
+	TEST_ASSERT_EQUAL_INT(SG_ERROR_NONE, sg_vector_compute_diff(&diff, cur, last));
+	TEST_ASSERT_EQUAL_size_t(2, diff->used_count);
+	items = VECTOR_DATA(diff);
+	TEST_ASSERT_EQUAL_UINT64(100 - 10, items[0].value);
+	TEST_ASSERT_EQUAL_UINT64(200 - 20, items[1].value);
+}
+
 /* GHSA-89gf-hjq6-43hf: an empty cur frees the diff, it must not dangle */
 static void
 test_diff_empty_cur_frees_diff(void) {
@@ -243,6 +264,7 @@ main(void) {
 	RUN_TEST(test_diff_lost_item_is_dropped);
 	RUN_TEST(test_diff_shrink_across_word_boundary);
 	RUN_TEST(test_diff_grow_across_word_boundary);
+	RUN_TEST(test_diff_duplicate_keys_pair_in_order);
 	RUN_TEST(test_diff_empty_cur_frees_diff);
 	RUN_TEST(test_diff_without_cur_is_an_error);
 	failures = UNITY_END();
