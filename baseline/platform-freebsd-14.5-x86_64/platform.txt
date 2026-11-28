@@ -1,0 +1,14 @@
+FreeBSD runnervmg1sw1.local 14.5-RELEASE FreeBSD 14.5-RELEASE releng/14.5-n274872-4099b5c82880 GENERIC amd64
+--- /etc/os-release ---
+NAME=FreeBSD
+VERSION="14.5-RELEASE"
+VERSION_ID="14.5"
+ID=freebsd
+ANSI_COLOR="0;31"
+PRETTY_NAME="FreeBSD 14.5-RELEASE"
+CPE_NAME="cpe:/o:freebsd:freebsd:14.5"
+HOME_URL="https://FreeBSD.org/"
+BUG_REPORT_URL="https://bugs.FreeBSD.org/"
+--- freebsd-version ---
+14.5-RELEASE
+14.5-RELEASE

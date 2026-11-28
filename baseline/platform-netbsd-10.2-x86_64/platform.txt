@@ -1,0 +1,1 @@
+NetBSD runnervmg1sw1.local 10.2 NetBSD 10.2 (GENERIC) #0: Tue Sep 15 17:50:23 UTC 2026  mkrepro@mkrepro.NetBSD.org:/usr/src/sys/arch/amd64/compile/GENERIC amd64

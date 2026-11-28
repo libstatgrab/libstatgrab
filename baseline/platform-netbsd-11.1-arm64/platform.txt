@@ -1,0 +1,1 @@
+NetBSD netbsd 11.1 NetBSD 11.1 (GENERIC64) #0: Mon Nov  2 16:34:32 UTC 2026  mkrepro@mkrepro.NetBSD.org:/usr/src/sys/arch/evbarm/compile/GENERIC64 evbarm

@@ -52,10 +52,10 @@
 /* Define to 1 if you have the <assert.h> header file. */
 #define HAVE_ASSERT_H 1
 
-/* Define to 1 if you have the `atoll' function. */
+/* Define to 1 if you have the 'atoll' function. */
 #define HAVE_ATOLL 1
 
-/* Define to 1 if you have the `bzero' function. */
+/* Define to 1 if you have the 'bzero' function. */
 #define HAVE_BZERO 1
 
 /* Define to 1 if you have the <ctype.h> header file. */
@@ -67,11 +67,11 @@
 /* define when endmntent() is declared */
 /* #undef HAVE_DECL_ENDMNTENT */
 
-/* Define to 1 if you have the declaration of `endutent', and to 0 if you
+/* Define to 1 if you have the declaration of 'endutent', and to 0 if you
    don't. */
 #define HAVE_DECL_ENDUTENT 1
 
-/* Define to 1 if you have the declaration of `endutxent', and to 0 if you
+/* Define to 1 if you have the declaration of 'endutxent', and to 0 if you
    don't. */
 #define HAVE_DECL_ENDUTXENT 1
 
@@ -84,11 +84,11 @@
 /* define when getprocs64() is declared properly */
 /* #undef HAVE_DECL_GETPROCS64 */
 
-/* Define to 1 if you have the declaration of `getutent', and to 0 if you
+/* Define to 1 if you have the declaration of 'getutent', and to 0 if you
    don't. */
 #define HAVE_DECL_GETUTENT 1
 
-/* Define to 1 if you have the declaration of `getutxent', and to 0 if you
+/* Define to 1 if you have the declaration of 'getutxent', and to 0 if you
    don't. */
 #define HAVE_DECL_GETUTXENT 1
 
@@ -98,19 +98,19 @@
 /* define when setmntent() is declared */
 /* #undef HAVE_DECL_SETMNTENT */
 
-/* Define to 1 if you have the declaration of `setutent', and to 0 if you
+/* Define to 1 if you have the declaration of 'setutent', and to 0 if you
    don't. */
 #define HAVE_DECL_SETUTENT 1
 
-/* Define to 1 if you have the declaration of `setutxent', and to 0 if you
+/* Define to 1 if you have the declaration of 'setutxent', and to 0 if you
    don't. */
 #define HAVE_DECL_SETUTXENT 1
 
-/* Define to 1 if you have the declaration of `strlcat', and to 0 if you
+/* Define to 1 if you have the declaration of 'strlcat', and to 0 if you
    don't. */
 #define HAVE_DECL_STRLCAT 1
 
-/* Define to 1 if you have the declaration of `strlcpy', and to 0 if you
+/* Define to 1 if you have the declaration of 'strlcpy', and to 0 if you
    don't. */
 #define HAVE_DECL_STRLCPY 1
 
@@ -120,16 +120,16 @@
 /* struct devstat.bytes_read available */
 /* #undef HAVE_DEVSTAT_BYTES_READ */
 
-/* Define to 1 if you have the `devstat_getdevs' function. */
+/* Define to 1 if you have the 'devstat_getdevs' function. */
 /* #undef HAVE_DEVSTAT_GETDEVS */
 
 /* Define to 1 if you have the <devstat.h> header file. */
 /* #undef HAVE_DEVSTAT_H */
 
-/* Define to 1 if you have the `devstat_selectdevs' function. */
+/* Define to 1 if you have the 'devstat_selectdevs' function. */
 /* #undef HAVE_DEVSTAT_SELECTDEVS */
 
-/* Define to 1 if you have the <dirent.h> header file, and it defines `DIR'.
+/* Define to 1 if you have the <dirent.h> header file, and it defines 'DIR'.
    */
 #define HAVE_DIRENT_H 1
 
@@ -145,10 +145,10 @@
 /* Define to 1 if you have the <dlfcn.h> header file. */
 #define HAVE_DLFCN_H 1
 
-/* Define to 1 if you have the `endutent' function. */
+/* Define to 1 if you have the 'endutent' function. */
 #define HAVE_ENDUTENT 1
 
-/* Define to 1 if you have the `endutxent' function. */
+/* Define to 1 if you have the 'endutxent' function. */
 #define HAVE_ENDUTXENT 1
 
 /* Define to 1 if you have the <errno.h> header file. */
@@ -157,7 +157,7 @@
 /* struct ethtool_cmd.speed_hi available */
 /* #undef HAVE_ETHTOOL_CMD_SPEED_HI */
 
-/* Define to 1 if you have the `fcntl' function. */
+/* Define to 1 if you have the 'fcntl' function. */
 #define HAVE_FCNTL 1
 
 /* Define to 1 if you have the <fcntl.h> header file. */
@@ -166,37 +166,37 @@
 /* Define to 1 if you have the <float.h> header file. */
 #define HAVE_FLOAT_H 1
 
-/* Define to 1 if you have the `flock' function. */
+/* Define to 1 if you have the 'flock' function. */
 #define HAVE_FLOCK 1
 
-/* Define to 1 if you have the `getdevs' function. */
+/* Define to 1 if you have the 'getdevs' function. */
 /* #undef HAVE_GETDEVS */
 
-/* Define to 1 if you have the `getfsstat' function. */
+/* Define to 1 if you have the 'getfsstat' function. */
 /* #undef HAVE_GETFSSTAT */
 
-/* Define to 1 if you have the `getloadavg' function. */
+/* Define to 1 if you have the 'getloadavg' function. */
 #define HAVE_GETLOADAVG 1
 
-/* Define to 1 if you have the `getmntent' function. */
+/* Define to 1 if you have the 'getmntent' function. */
 #define HAVE_GETMNTENT 1
 
-/* Define to 1 if you have the `getmntent_r' function. */
+/* Define to 1 if you have the 'getmntent_r' function. */
 /* #undef HAVE_GETMNTENT_R */
 
-/* Define to 1 if you have the `getutent' function. */
+/* Define to 1 if you have the 'getutent' function. */
 #define HAVE_GETUTENT 1
 
-/* Define to 1 if you have the `getutxent' function. */
+/* Define to 1 if you have the 'getutxent' function. */
 #define HAVE_GETUTXENT 1
 
 /* define when getvfsstat() is declared properly */
 /* #undef HAVE_GETVFSSTAT */
 
-/* Define to 1 if you have the `host_statistics' function. */
+/* Define to 1 if you have the 'host_statistics' function. */
 /* #undef HAVE_HOST_STATISTICS */
 
-/* Define to 1 if you have the `host_statistics64' function. */
+/* Define to 1 if you have the 'host_statistics64' function. */
 /* #undef HAVE_HOST_STATISTICS64 */
 
 /* Define to 1 if you have the <ifaddrs.h> header file. */
@@ -211,7 +211,7 @@
 /* struct io_sysctl.name available */
 /* #undef HAVE_IO_SYSCTL_NAME */
 
-/* Define to 1 if you have the `kinfo_get_sched_cputime' function. */
+/* Define to 1 if you have the 'kinfo_get_sched_cputime' function. */
 /* #undef HAVE_KINFO_GET_SCHED_CPUTIME */
 
 /* Define to 1 if you have the <kinfo.h> header file. */
@@ -271,13 +271,13 @@
 /* Define to 1 if you have the <locale.h> header file. */
 #define HAVE_LOCALE_H 1
 
-/* Define to 1 if you have the `log4cplus_add_log_level' function. */
+/* Define to 1 if you have the 'log4cplus_add_log_level' function. */
 /* #undef HAVE_LOG4CPLUS_ADD_LOG_LEVEL */
 
-/* Define to 1 if you have the `log4cplus_initialize' function. */
+/* Define to 1 if you have the 'log4cplus_initialize' function. */
 /* #undef HAVE_LOG4CPLUS_INITIALIZE */
 
-/* Define to 1 if the system has the type `long long int'. */
+/* Define to 1 if the system has the type 'long long int'. */
 #define HAVE_LONG_LONG_INT 1
 
 /* Define to 1 if you have the <mach/host_info.h> header file. */
@@ -298,13 +298,13 @@
 /* Define to 1 if you have the <mach/vm_statistics.h> header file. */
 /* #undef HAVE_MACH_VM_STATISTICS_H */
 
-/* Define to 1 if you have the `malloc' function. */
+/* Define to 1 if you have the 'malloc' function. */
 #define HAVE_MALLOC 1
 
 /* Define to 1 if you have the <math.h> header file. */
 #define HAVE_MATH_H 1
 
-/* Define to 1 if you have the `mntctl' function. */
+/* Define to 1 if you have the 'mntctl' function. */
 /* #undef HAVE_MNTCTL */
 
 /* Define to 1 if you have the <mntent.h> header file. */
@@ -316,7 +316,7 @@
 /* Define to 1 if you have the <ncurses/ncurses.h> header file. */
 #define HAVE_NCURSES_NCURSES_H 1
 
-/* Define to 1 if you have the <ndir.h> header file, and it defines `DIR'. */
+/* Define to 1 if you have the <ndir.h> header file, and it defines 'DIR'. */
 /* #undef HAVE_NDIR_H */
 
 /* Define to 1 if you have the <netdb.h> header file. */
@@ -355,7 +355,7 @@
 /* Define to 1 if you have the <procinfo.h> header file. */
 /* #undef HAVE_PROCINFO_H */
 
-/* Define to 1 if you have the `proc_pidinfo' function. */
+/* Define to 1 if you have the 'proc_pidinfo' function. */
 /* #undef HAVE_PROC_PIDINFO */
 
 /* pst_diskinfo.psd_dkbytewrite */
@@ -370,7 +370,7 @@
 /* Have PTHREAD_PRIO_INHERIT. */
 #define HAVE_PTHREAD_PRIO_INHERIT 1
 
-/* Define to 1 if you have the `realloc' function. */
+/* Define to 1 if you have the 'realloc' function. */
 #define HAVE_REALLOC 1
 
 /* Define to 1 if you have the <regex.h> header file. */
@@ -379,40 +379,40 @@
 /* Define to 1 if you have the <sched.h> header file. */
 #define HAVE_SCHED_H 1
 
-/* Define to 1 if you have the `selectdevs' function. */
+/* Define to 1 if you have the 'selectdevs' function. */
 /* #undef HAVE_SELECTDEVS */
 
-/* Define to 1 if you have the `setegid' function. */
+/* Define to 1 if you have the 'setegid' function. */
 #define HAVE_SETEGID 1
 
-/* Define to 1 if you have the `seteuid' function. */
+/* Define to 1 if you have the 'seteuid' function. */
 #define HAVE_SETEUID 1
 
 /* Define to 1 if you have the <setjmp.h> header file. */
 #define HAVE_SETJMP_H 1
 
-/* Define to 1 if you have the `setlinebuf' function. */
+/* Define to 1 if you have the 'setlinebuf' function. */
 /* #undef HAVE_SETLINEBUF */
 
-/* Define to 1 if you have the `setresgid' function. */
+/* Define to 1 if you have the 'setresgid' function. */
 /* #undef HAVE_SETRESGID */
 
-/* Define to 1 if you have the `setresuid' function. */
+/* Define to 1 if you have the 'setresuid' function. */
 /* #undef HAVE_SETRESUID */
 
-/* Define to 1 if you have the `setutent' function. */
+/* Define to 1 if you have the 'setutent' function. */
 #define HAVE_SETUTENT 1
 
-/* Define to 1 if you have the `setutxent' function. */
+/* Define to 1 if you have the 'setutxent' function. */
 #define HAVE_SETUTXENT 1
 
-/* Define to 1 if you have the `setvbuf' function. */
+/* Define to 1 if you have the 'setvbuf' function. */
 #define HAVE_SETVBUF 1
 
 /* Define to 1 if you have the <signal.h> header file. */
 #define HAVE_SIGNAL_H 1
 
-/* Define to 1 if you have the `statfs' function. */
+/* Define to 1 if you have the 'statfs' function. */
 #define HAVE_STATFS 1
 
 /* define when statfs has f_favail member */
@@ -424,10 +424,10 @@
 /* define when statfs has f_iosize member */
 /* #undef HAVE_STATFS_FIOSIZE */
 
-/* Define to 1 if you have the `statvfs' function. */
+/* Define to 1 if you have the 'statvfs' function. */
 #define HAVE_STATVFS 1
 
-/* Define to 1 if you have the `statvfs64' function. */
+/* Define to 1 if you have the 'statvfs64' function. */
 /* #undef HAVE_STATVFS64 */
 
 /* Solaris etc. extended statvfs64 */
@@ -469,10 +469,10 @@
 /* Define to 1 if you have the <stdlib.h> header file. */
 #define HAVE_STDLIB_H 1
 
-/* Define to 1 if you have the `strerror_r' function. */
+/* Define to 1 if you have the 'strerror_r' function. */
 #define HAVE_STRERROR_R 1
 
-/* Define to 1 if you have the `strerror_s' function. */
+/* Define to 1 if you have the 'strerror_s' function. */
 /* #undef HAVE_STRERROR_S */
 
 /* Define to 1 if you have the <strings.h> header file. */
@@ -481,88 +481,88 @@
 /* Define to 1 if you have the <string.h> header file. */
 #define HAVE_STRING_H 1
 
-/* Define to 1 if you have the `strlcat' function. */
+/* Define to 1 if you have the 'strlcat' function. */
 #define HAVE_STRLCAT 1
 
-/* Define to 1 if you have the `strlcpy' function. */
+/* Define to 1 if you have the 'strlcpy' function. */
 #define HAVE_STRLCPY 1
 
-/* Define to 1 if you have the `strncpy' function. */
+/* Define to 1 if you have the 'strncpy' function. */
 #define HAVE_STRNCPY 1
 
-/* Define to 1 if you have the `strndup' function. */
+/* Define to 1 if you have the 'strndup' function. */
 #define HAVE_STRNDUP 1
 
-/* Define to 1 if you have the `strnlen' function. */
+/* Define to 1 if you have the 'strnlen' function. */
 #define HAVE_STRNLEN 1
 
-/* Define to 1 if the system has the type `struct anoninfo'. */
+/* Define to 1 if the system has the type 'struct anoninfo'. */
 #define HAVE_STRUCT_ANONINFO 1
 
-/* Define to 1 if the system has the type `struct devstat'. */
+/* Define to 1 if the system has the type 'struct devstat'. */
 /* #undef HAVE_STRUCT_DEVSTAT */
 
-/* Define to 1 if the system has the type `struct diskstats'. */
+/* Define to 1 if the system has the type 'struct diskstats'. */
 /* #undef HAVE_STRUCT_DISKSTATS */
 
-/* Define to 1 if the system has the type `struct disk_sysctl'. */
+/* Define to 1 if the system has the type 'struct disk_sysctl'. */
 /* #undef HAVE_STRUCT_DISK_SYSCTL */
 
-/* Define to 1 if the system has the type `struct io_sysctl'. */
+/* Define to 1 if the system has the type 'struct io_sysctl'. */
 /* #undef HAVE_STRUCT_IO_SYSCTL */
 
-/* Define to 1 if the system has the type `struct kinfo_cputime'. */
+/* Define to 1 if the system has the type 'struct kinfo_cputime'. */
 /* #undef HAVE_STRUCT_KINFO_CPUTIME */
 
-/* Define to 1 if the system has the type `struct kinfo_proc'. */
+/* Define to 1 if the system has the type 'struct kinfo_proc'. */
 /* #undef HAVE_STRUCT_KINFO_PROC */
 
-/* Define to 1 if the system has the type `struct kinfo_proc2'. */
+/* Define to 1 if the system has the type 'struct kinfo_proc2'. */
 /* #undef HAVE_STRUCT_KINFO_PROC2 */
 
-/* Define to 1 if the system has the type `struct mntent'. */
+/* Define to 1 if the system has the type 'struct mntent'. */
 /* #undef HAVE_STRUCT_MNTENT */
 
-/* Define to 1 if the system has the type `struct mnttab'. */
+/* Define to 1 if the system has the type 'struct mnttab'. */
 #define HAVE_STRUCT_MNTTAB 1
 
-/* Define to 1 if the system has the type `struct proc_bsdinfo'. */
+/* Define to 1 if the system has the type 'struct proc_bsdinfo'. */
 /* #undef HAVE_STRUCT_PROC_BSDINFO */
 
-/* Define to 1 if the system has the type `struct proc_taskinfo'. */
+/* Define to 1 if the system has the type 'struct proc_taskinfo'. */
 /* #undef HAVE_STRUCT_PROC_TASKINFO */
 
-/* Define to 1 if `ss_family' is a member of `struct sockaddr_storage'. */
+/* Define to 1 if 'ss_family' is a member of 'struct sockaddr_storage'. */
 #define HAVE_STRUCT_SOCKADDR_STORAGE_SS_FAMILY 1
 
-/* Define to 1 if `__ss_family' is a member of `struct sockaddr_storage'. */
+/* Define to 1 if '__ss_family' is a member of 'struct sockaddr_storage'. */
 /* #undef HAVE_STRUCT_SOCKADDR_STORAGE___SS_FAMILY */
 
-/* Define to 1 if the system has the type `struct statfs'. */
+/* Define to 1 if the system has the type 'struct statfs'. */
 /* #undef HAVE_STRUCT_STATFS */
 
-/* Define to 1 if the system has the type `struct statinfo'. */
+/* Define to 1 if the system has the type 'struct statinfo'. */
 /* #undef HAVE_STRUCT_STATINFO */
 
-/* Define to 1 if the system has the type `struct statvfs'. */
+/* Define to 1 if the system has the type 'struct statvfs'. */
 #define HAVE_STRUCT_STATVFS 1
 
-/* Define to 1 if the system has the type `struct statvfs64'. */
+/* Define to 1 if the system has the type 'struct statvfs64'. */
 #define HAVE_STRUCT_STATVFS64 1
 
-/* Define to 1 if the system has the type `struct swapent'. */
+/* Define to 1 if the system has the type 'struct swapent'. */
 #define HAVE_STRUCT_SWAPENT 1
 
-/* Define to 1 if the system has the type `struct swaptable'. */
+/* Define to 1 if the system has the type 'struct swaptable'. */
 #define HAVE_STRUCT_SWAPTABLE 1
 
-/* Define to 1 if the system has the type `struct utmp'. */
+/* Define to 1 if the system has the type 'struct utmp'. */
 #define HAVE_STRUCT_UTMP 1
 
-/* Define to 1 if the system has the type `struct utmpx'. */
+/* Define to 1 if the system has the type 'struct utmpx'. */
 #define HAVE_STRUCT_UTMPX 1
 
-/* Define to 1 if the system has the type `struct uvmexp'. */
+/* Define to 1 if the system has the type 'struct uvmexp'. */
 /* #undef HAVE_STRUCT_UVMEXP */
 
 /* struct uvmexp.execpages */
@@ -574,37 +574,37 @@
 /* struct uvmexp.swtch */
 /* #undef HAVE_STRUCT_UVMEXP_SWTCH */
 
-/* Define to 1 if the system has the type `struct uvmexp_sysctl'. */
+/* Define to 1 if the system has the type 'struct uvmexp_sysctl'. */
 /* #undef HAVE_STRUCT_UVMEXP_SYSCTL */
 
-/* Define to 1 if the system has the type `struct vfsconf'. */
+/* Define to 1 if the system has the type 'struct vfsconf'. */
 /* #undef HAVE_STRUCT_VFSCONF */
 
-/* Define to 1 if the system has the type `struct vmmeter'. */
+/* Define to 1 if the system has the type 'struct vmmeter'. */
 /* #undef HAVE_STRUCT_VMMETER */
 
-/* Define to 1 if the system has the type `struct vmtotal'. */
+/* Define to 1 if the system has the type 'struct vmtotal'. */
 /* #undef HAVE_STRUCT_VMTOTAL */
 
-/* Define to 1 if the system has the type `struct xswdev'. */
+/* Define to 1 if the system has the type 'struct xswdev'. */
 /* #undef HAVE_STRUCT_XSWDEV */
 
 /* struct xswdev.xsw_size */
 /* #undef HAVE_STRUCT_XSWDEV_SIZE */
 
-/* Define to 1 if the system has the type `struct xsw_usage'. */
+/* Define to 1 if the system has the type 'struct xsw_usage'. */
 /* #undef HAVE_STRUCT_XSW_USAGE */
 
-/* Define to 1 if the system has the type `struct xvfsconf'. */
+/* Define to 1 if the system has the type 'struct xvfsconf'. */
 /* #undef HAVE_STRUCT_XVFSCONF */
 
-/* Define to 1 if you have the `sysctlbyname' function. */
+/* Define to 1 if you have the 'sysctlbyname' function. */
 /* #undef HAVE_SYSCTLBYNAME */
 
-/* Define to 1 if you have the `sysfs' function. */
+/* Define to 1 if you have the 'sysfs' function. */
 #define HAVE_SYSFS 1
 
-/* Define to 1 if you have the <sys/dir.h> header file, and it defines `DIR'.
+/* Define to 1 if you have the <sys/dir.h> header file, and it defines 'DIR'.
    */
 /* #undef HAVE_SYS_DIR_H */
 
@@ -656,7 +656,7 @@
 /* Define to 1 if you have the <sys/mount.h> header file. */
 #define HAVE_SYS_MOUNT_H 1
 
-/* Define to 1 if you have the <sys/ndir.h> header file, and it defines `DIR'.
+/* Define to 1 if you have the <sys/ndir.h> header file, and it defines 'DIR'.
    */
 /* #undef HAVE_SYS_NDIR_H */
 
@@ -753,7 +753,7 @@
 /* Define to 1 if you have the <unistd.h> header file. */
 #define HAVE_UNISTD_H 1
 
-/* Define to 1 if the system has the type `unsigned long long int'. */
+/* Define to 1 if the system has the type 'unsigned long long int'. */
 #define HAVE_UNSIGNED_LONG_LONG_INT 1
 
 /* utmp */
@@ -798,7 +798,7 @@
 /* Define to 1 if you have the <uvm/uvm.h> header file. */
 /* #undef HAVE_UVM_UVM_H */
 
-/* Define to 1 if the system has the type `vaddr_t'. */
+/* Define to 1 if the system has the type 'vaddr_t'. */
 /* #undef HAVE_VADDR_T */
 
 /* v_cache_count member of struct vmmeter available */
@@ -807,10 +807,10 @@
 /* Define to 1 if you have the <vm/vm_param.h> header file. */
 /* #undef HAVE_VM_VM_PARAM_H */
 
-/* Define to 1 if you have the `vsnprintf' function. */
+/* Define to 1 if you have the 'vsnprintf' function. */
 #define HAVE_VSNPRINTF 1
 
-/* Define to 1 if you have the `vsprintf' function. */
+/* Define to 1 if you have the 'vsprintf' function. */
 #define HAVE_VSPRINTF 1
 
 /* Define to 1 if you have the <winsock2.h> header file. */
@@ -831,7 +831,7 @@
 /* define this when array can have zero length */
 #define HAVE_ZERO_SIZED_ARRAY 1
 
-/* Define to 1 if the system has the type `_Bool'. */
+/* Define to 1 if the system has the type '_Bool'. */
 #define HAVE__BOOL 1
 
 /* Building on HP-UX 11.11+ */
@@ -895,16 +895,16 @@
    your system. */
 /* #undef PTHREAD_CREATE_JOINABLE */
 
-/* The size of `utmpx.ut_id', as computed by sizeof. */
+/* The size of 'utmpx.ut_id', as computed by sizeof. */
 #define SIZEOF_UTMPX_UT_ID 0
 
-/* The size of `utmp.ut_id', as computed by sizeof. */
+/* The size of 'utmp.ut_id', as computed by sizeof. */
 #define SIZEOF_UTMP_UT_ID 0
 
 /* Building on Solaris */
 #define SOLARIS 1
 
-/* Define to 1 if all of the C90 standard headers exist (not just the ones
+/* Define to 1 if all of the C89 standard headers exist (not just the ones
    required in a freestanding environment). This macro is provided for
    backward compatibility; new code need not use it. */
 #define STDC_HEADERS 1
@@ -952,13 +952,13 @@
 /* struct vmmeter needs to be pleased */
 /* #undef _WANT_VMMETER */
 
-/* Define to empty if `const' does not conform to ANSI C. */
+/* Define to empty if 'const' does not conform to ANSI C. */
 /* #undef const */
 
-/* Define to `int' if <sys/types.h> doesn't define. */
+/* Define as 'int' if <sys/types.h> doesn't define. */
 /* #undef gid_t */
 
-/* Define to `__inline__' or `__inline' if that's what the C compiler
+/* Define to '__inline__' or '__inline' if that's what the C compiler
    calls it, or to nothing if 'inline' is not supported under any name.  */
 #ifndef __cplusplus
 /* #undef inline */
@@ -980,22 +980,22 @@
    a type exists and the standard includes do not define it. */
 /* #undef int8_t */
 
-/* Define to `long int' if <sys/types.h> does not define. */
+/* Define to 'long int' if <sys/types.h> does not define. */
 /* #undef off_t */
 
 /* Define as a signed integer type capable of holding a process identifier. */
 /* #undef pid_t */
 
-/* Define to `unsigned int' if <sys/types.h> does not define. */
+/* Define as 'unsigned int' if <stddef.h> doesn't define. */
 /* #undef size_t */
 
-/* Define to `int' if <sys/types.h> does not define. */
+/* Define as 'int' if <sys/types.h> doesn't define. */
 /* #undef ssize_t */
 
-/* Define to `long int' if <sys/types.h> does not define. */
+/* Define to 'long int' if <sys/types.h> does not define. */
 /* #undef time_t */
 
-/* Define to `int' if <sys/types.h> doesn't define. */
+/* Define as 'int' if <sys/types.h> doesn't define. */
 /* #undef uid_t */
 
 /* Define to the type of an unsigned integer type of width exactly 16 bits if
