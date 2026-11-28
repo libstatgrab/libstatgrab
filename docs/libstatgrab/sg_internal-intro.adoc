@@ -26,7 +26,7 @@ The memory management is done by the vector and tools components. The memory man
 
 == SEE ALSO
 
-xref:libstatgrab.adoc[*libstatgrab*(3)] xref:sg_intro.adoc[*sg_intro*(3)] xref:sg_set_error.adoc[*sg_set_error*(3)] xref:sg_comp_init.adoc[*sg_comp_init*(3)] xref:sg_vector_create.adoc[*sg_vector_create*(3)] *sg_update_string*(3)
+xref:libstatgrab.adoc[*libstatgrab*(3)] xref:sg_intro.adoc[*sg_intro*(3)] xref:sg_set_error.adoc[*sg_set_error*(3)] xref:sg_comp_init.adoc[*sg_comp_init*(3)] xref:sg_vector_create.adoc[*sg_vector_create*(3)] xref:sg_update_string.adoc[*sg_update_string*(3)]
 
 == WEBSITE
 

@@ -9,7 +9,7 @@ doc_sources =	libstatgrab.adoc sg_comp_init.adoc sg_get_cpu_stats.adoc \
 		sg_get_page_stats.adoc sg_get_process_stats.adoc \
 		sg_get_user_stats.adoc sg_init.adoc sg_internal-intro.adoc \
 		sg_intro.adoc sg_lock_mutex.adoc sg_set_error.adoc \
-		sg_vector_create.adoc
+		sg_update_string.adoc sg_vector_create.adoc
 
 if MANPAGES
 dist_man3_MANS = $(doc_sources:.adoc=.3)
