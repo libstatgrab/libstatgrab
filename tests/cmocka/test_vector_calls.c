@@ -46,6 +46,8 @@ mock_compute_diff(const void *src, void *dst) {
 
 	check_expected_ptr(s->name);
 	check_expected_ptr(d->name);
+	check_expected(s->value);
+	check_expected(d->value);
 	return SG_ERROR_NONE;
 }
 
@@ -68,35 +70,40 @@ static const sg_vector_init_info mock_item_info = {
 	test_item_destroy
 };
 
+/* items named by names, valued base, base + 1, ... */
 static sg_vector *
-make_items(const char *const *names, size_t count) {
+make_items(const char *const *names, size_t count, unsigned long long base) {
 	sg_vector *v = sg_vector_create(1, count, count, &mock_item_info);
 	test_item *items;
 	size_t i;
 
 	assert_non_null(v);
 	items = VECTOR_DATA(v);
-	for( i = 0; i < count; ++i )
+	for( i = 0; i < count; ++i ) {
 		snprintf(items[i].name, sizeof(items[i].name), "%s", names[i]);
+		items[i].value = base + i;
+	}
 	return v;
 }
 
 /* compute_diff_fn(last item, diff item) is called once for each pair */
 static void
-expect_diff(const char *name) {
+expect_diff(const char *name, unsigned long long last_value, unsigned long long cur_value) {
 	expect_string(mock_compute_diff, s->name, name);
 	expect_string(mock_compute_diff, d->name, name);
+	expect_value(mock_compute_diff, s->value, last_value);
+	expect_value(mock_compute_diff, d->value, cur_value);
 }
 
 static void
 test_diff_called_once_per_pair(void **state) {
 	static const char *const names[] = { "eth0", "eth1", "lo" };
-	sg_vector *cur = make_items(names, 3), *last = make_items(names, 3), *diff = NULL;
+	sg_vector *cur = make_items(names, 3, 100), *last = make_items(names, 3, 10), *diff = NULL;
 
 	(void)state;
-	expect_diff("eth0");
-	expect_diff("eth1");
-	expect_diff("lo");
+	expect_diff("eth0", 10, 100);
+	expect_diff("eth1", 11, 101);
+	expect_diff("lo", 12, 102);
 	assert_int_equal(SG_ERROR_NONE, sg_vector_compute_diff(&diff, cur, last));
 
 	sg_vector_free(diff);
@@ -108,10 +115,10 @@ static void
 test_diff_not_called_for_unpaired(void **state) {
 	static const char *const cur_names[] = { "eth0", "new0" };
 	static const char *const last_names[] = { "gone0", "eth0" };
-	sg_vector *cur = make_items(cur_names, 2), *last = make_items(last_names, 2), *diff = NULL;
+	sg_vector *cur = make_items(cur_names, 2, 100), *last = make_items(last_names, 2, 10), *diff = NULL;
 
 	(void)state;
-	expect_diff("eth0");
+	expect_diff("eth0", 11, 100);
 	assert_int_equal(SG_ERROR_NONE, sg_vector_compute_diff(&diff, cur, last));
 
 	sg_vector_free(diff);
@@ -122,7 +129,7 @@ test_diff_not_called_for_unpaired(void **state) {
 static void
 test_diff_not_called_without_last(void **state) {
 	static const char *const names[] = { "eth0", "lo" };
-	sg_vector *cur = make_items(names, 2), *diff = NULL;
+	sg_vector *cur = make_items(names, 2, 100), *diff = NULL;
 
 	(void)state;
 	assert_int_equal(SG_ERROR_NONE, sg_vector_compute_diff(&diff, cur, NULL));
@@ -130,6 +137,22 @@ test_diff_not_called_without_last(void **state) {
 
 	sg_vector_free(diff);
 	sg_vector_free(cur);
+}
+
+/* duplicate keys: each item gets exactly one partner, k-th with k-th */
+static void
+test_diff_once_per_duplicate(void **state) {
+	static const char *const names[] = { "dup", "dup" };
+	sg_vector *cur = make_items(names, 2, 100), *last = make_items(names, 2, 10), *diff = NULL;
+
+	(void)state;
+	expect_diff("dup", 10, 100);
+	expect_diff("dup", 11, 101);
+	assert_int_equal(SG_ERROR_NONE, sg_vector_compute_diff(&diff, cur, last));
+
+	sg_vector_free(diff);
+	sg_vector_free(cur);
+	sg_vector_free(last);
 }
 
 static int
@@ -152,6 +175,7 @@ main(void) {
 		cmocka_unit_test(test_diff_called_once_per_pair),
 		cmocka_unit_test(test_diff_not_called_for_unpaired),
 		cmocka_unit_test(test_diff_not_called_without_last),
+		cmocka_unit_test(test_diff_once_per_duplicate),
 	};
 
 	sg_test_timeout();

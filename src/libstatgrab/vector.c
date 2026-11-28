@@ -340,36 +340,52 @@ sg_vector_compute_diff(sg_vector **dest_vector_ptr, const sg_vector *cur_vector,
 			      "computing vector diff between vector containing %lu items (cur) and vector containing %lu items (last)",
 			      cur_vector->used_count, last_vector ? last_vector->used_count : 0 );
 
-		if( last_vector &&
+		if( last_vector && last_vector->used_count &&
 		    ( SG_ERROR_NONE == sg_prove_vector(last_vector) ) &&
 		    ( SG_ERROR_NONE == sg_prove_vector_compat(cur_vector, last_vector ) ) ) {
-			size_t i, item_size = last_vector->info.item_size;
-			/* indexed by j, i.e. over last_vector's items */
-			unsigned matched[(last_vector->used_count / (8 * sizeof(unsigned))) + 1];
-
+			size_t i, j, item_size = last_vector->info.item_size;
+			size_t cur_count = (*dest_vector_ptr)->used_count, last_count = last_vector->used_count;
 			char *diff = VECTOR_DATA(*dest_vector_ptr);
 			char const *last = VECTOR_DATA_CONST(last_vector);
+			/* partner[i]: index of diff[i]'s item in last, last_count if none */
+			size_t *partner = sg_malloc(cur_count * sizeof(*partner) + last_count);
+			/* taken[j]: last[j] already has a partner */
+			char *taken;
 
-			memset( matched, 0, sizeof(matched) );
+			if( NULL == partner ) {
+				RETURN_FROM_PREVIOUS_ERROR( "vector", sg_get_error() );
+			}
+			taken = (char *)(partner + cur_count);
+			memset( taken, 0, last_count );
 
-			for( i = 0; i < (*dest_vector_ptr)->used_count; ++i ) {
-				size_t j;
-				for( j = 0; j < last_vector->used_count; ++j ) {
-					if( BIT_ISSET(matched, j) ) /* already matched? */
-						continue;
-
-					if (last_vector->info.compare_fn(last + j * item_size, diff + i * item_size) == 0) {
-						BIT_SET(matched, j);
-						last_vector->info.compute_diff_fn(last + j * item_size, diff + i * item_size);
+			/* First pair the items by key: each gets the first free one, so
+			 * duplicate keys pair in order, k-th with k-th. */
+			for( i = 0; i < cur_count; ++i ) {
+				partner[i] = last_count;
+				for( j = 0; j < last_count; ++j ) {
+					if( !taken[j] && 0 == last_vector->info.compare_fn(last + j * item_size, diff + i * item_size) ) {
+						taken[j] = 1;
+						partner[i] = j;
+						break;
 					}
-				}
-
-				if( j == last_vector->used_count ) {
-					/* We have lost an item since last time - skip */
 				}
 			}
 
-			/* XXX append the items lost since last run? */
+			/* Then diff each pair. Items without a partner keep their totals,
+			 * like on a first call; items lost since last time are dropped. */
+			for( i = 0; i < cur_count; ++i ) {
+				sg_error rc;
+
+				if( partner[i] == last_count )
+					continue;
+				rc = last_vector->info.compute_diff_fn(last + partner[i] * item_size, diff + i * item_size);
+				if( SG_ERROR_NONE != rc ) {
+					free(partner);
+					RETURN_FROM_PREVIOUS_ERROR( "vector", rc );
+				}
+			}
+
+			free(partner);
 		}
 	}
 	else {
