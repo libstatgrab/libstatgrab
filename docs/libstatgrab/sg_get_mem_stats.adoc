@@ -35,14 +35,14 @@ Memory statistics are accessed through the *sg_get_mem_stats*() function and the
 Memory statistics are accessed through the *sg_get_swap_stats*() function and the *sg_get_swap_stats_r*() function. Both return a pointer to a `sg_swap_stats` buffer.
 
 .API Shortcut
-[cols="3*",options="header"]
-|===
-|function |returns |data owner
-|sg_get_mem_stats |`sg_mem_stats` {asterisk} |libstatgrab (thread local)
-|sg_get_mem_stats_r |`sg_mem_stats` {asterisk} |caller
-|sg_get_swap_stats |`sg_swap_stats` {asterisk} |libstatgrab (thread local)
-|sg_get_swap_stats_r |`sg_swap_stats` {asterisk} |caller
-|===
+*sg_get_mem_stats*::
+returns `sg_mem_stats` {asterisk}, owned by libstatgrab (thread local)
+*sg_get_mem_stats_r*::
+returns `sg_mem_stats` {asterisk}, owned by caller
+*sg_get_swap_stats*::
+returns `sg_swap_stats` {asterisk}, owned by libstatgrab (thread local)
+*sg_get_swap_stats_r*::
+returns `sg_swap_stats` {asterisk}, owned by caller
 
 The `sg_mem_stats` buffer received from *sg_get_mem_stats_r*() and the `sg_swap_stats` buffer received from *sg_get_swap_stats_r*() must be freed using *sg_free_mem_stats*() or the *sg_free_swap_stats*(), respectively, when not needed any more. The caller is responsible for doing it.
 

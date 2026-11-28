@@ -27,12 +27,10 @@ sg_error **sg_free_user_stats**(sg_user_stats {asterisk}__data__);
 The user statistics module delivers some information about logged on users. Each logon is treated separately. Both statistic get functions, *sg_get_user_stats*() and *sg_get_user_stats_r*(), return a vector of `sg_user_stats` with _entries_ elements.
 
 .API Shortcut
-[cols="3*",options="header"]
-|===
-|function |returns |data owner
-|sg_get_user_stats |`sg_user_stats` {asterisk} |libstatgrab (thread local)
-|sg_get_user_stats_r |`sg_user_stats` {asterisk} |caller
-|===
+*sg_get_user_stats*::
+returns `sg_user_stats` {asterisk}, owned by libstatgrab (thread local)
+*sg_get_user_stats_r*::
+returns `sg_user_stats` {asterisk}, owned by caller
 
 The `sg_user_stats` vector received from *sg_get_user_stats_r*() must be freed using *sg_free_user_stats*() when not needed any more. The caller is responsible for doing it.
 

@@ -29,12 +29,10 @@ int **sg_network_iface_compare_name**(const void {asterisk}__va__, const void {a
 The functions *sg_get_network_iface_stats*() and *sg_get_network_iface_stats_r*() return statistics about the network interfaces in the machine. Specifically, they return the speed of the interface, the duplex state, and whether it is currently up. Both functions take an optional _entries_ parameter, which points (when given) to a size_t to take the number of returned vector entries.
 
 .API Shortcut
-[cols="3*",options="header"]
-|===
-|function |returns |data owner
-|sg_get_network_iface_stats |`sg_network_iface_stats` {asterisk} |libstatgrab (thread local)
-|sg_get_network_iface_stats_r |`sg_network_iface_stats` {asterisk} |caller
-|===
+*sg_get_network_iface_stats*::
+returns `sg_network_iface_stats` {asterisk}, owned by libstatgrab (thread local)
+*sg_get_network_iface_stats_r*::
+returns `sg_network_iface_stats` {asterisk}, owned by caller
 
 The `sg_network_iface_stats` vectors received from *sg_get_network_iface_stats_r*() must be freed using *sg_free_network_iface_stats*() when not needed any more. The caller is responsible for doing it.
 

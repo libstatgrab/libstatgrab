@@ -53,14 +53,14 @@ The *sg_get_process_stats* functions provide statistics about the currently runn
 The functions *sg_get_process_count_of*() and *sg_get_process_count_r*() provide an aggregated view of the process table - they deliver the amount of processes per process state. The *sg_get_process_count*() is in fact a preprocessor macro for backward compatibility and calls *sg_get_process_count_of*() with the parameter _pcs_ of sg_entire_process_count to emulate the behavior until 0.17.
 
 .API Shortcut
-[cols="3*",options="header"]
-|===
-|function |returns |data owner
-|sg_get_process_stats |`sg_process_stats` {asterisk} |libstatgrab (thread local)
-|sg_get_process_stats_r |`sg_process_stats` {asterisk} |caller
-|sg_get_process_count_of |`sg_process_count` {asterisk} |libstatgrab (thread local)
-|sg_get_process_count_r |`sg_process_count` {asterisk} |caller
-|===
+*sg_get_process_stats*::
+returns `sg_process_stats` {asterisk}, owned by libstatgrab (thread local)
+*sg_get_process_stats_r*::
+returns `sg_process_stats` {asterisk}, owned by caller
+*sg_get_process_count_of*::
+returns `sg_process_count` {asterisk}, owned by libstatgrab (thread local)
+*sg_get_process_count_r*::
+returns `sg_process_count` {asterisk}, owned by caller
 
 The `sg_process_stats` vectors received from *sg_get_process_stats_r*() or the `sg_process_count` summaries received from *sg_get_process_count_r* must be freed using *sg_free_process_stats*() or *sg_free_process_count*(), respectively. The caller is responsible for doing it when the data isn\'t needed any more.
 
