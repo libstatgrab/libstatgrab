@@ -1,13 +1,16 @@
 # Makefile for libstatgrab/docs
 # https://libstatgrab.org/
 
-SUBDIRS = testlib $(tests_dirs) unity
+SUBDIRS = testlib $(tests_dirs) unity $(cmocka_dirs)
 
 EXTRA_DIST = tests.am
 
 tests_dirs = single_threaded $(threaded_tests_dirs)
 if ENABLE_THREADS
 threaded_tests_dirs = multi_threaded
+endif
+if CMOCKA_TESTS
+cmocka_dirs = cmocka
 endif
 
 if TEST_SCRIPTS

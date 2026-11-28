@@ -1658,9 +1658,11 @@ AS_IF(	[test "x$ENABLE_TESTS" != "xno"],
 # Test suites run by "make check" in tests/: Unity always, the others when
 # their framework or linker feature is found.  Asking explicitly for one
 # that can't be built is an error, not a warning.
+AX_CHECK_WITH_LIB([cmocka],[check])
 
 AS_IF(	[test "x$ENABLE_TESTS" = "xno"],
 	[
+		AS_IF([test "x$ax_with_libcmocka" = "xyes"], [AC_MSG_ERROR([--with-cmocka needs tests, but they are disabled])])
 	],
 	[
 		dnl backtrace() for the test time limit (tests/testlib/test_timeout.h),
@@ -1672,9 +1674,20 @@ AS_IF(	[test "x$ENABLE_TESTS" = "xno"],
 			AS_IF([test "x$ac_cv_search_backtrace" != "xnone required"], [BACKTRACE_LIBS="$ac_cv_search_backtrace"])
 		])
 		LIBS="$ax_safe_libs"
+
+		AX_CHECK_LIB_FLAGS([cmocka], [], [_cmocka_run_group_tests], [
+AC_INCLUDES_DEFAULT
+#include <stdarg.h>
+#include <setjmp.h>
+#include <cmocka.h>
+		], [cmocka >= 1.1], [
+			WITH_CMOCKA=1
+			AC_MSG_NOTICE([enabling cmocka tests (LIBS="$LIBS_CMOCKA")])
+		])
 	]
 )
 AC_SUBST([BACKTRACE_LIBS])
+AM_CONDITIONAL(CMOCKA_TESTS, [test "x$WITH_CMOCKA" = "x1"])
 
 # Check if the user wants to turn on setgid binaries
 # If they specify nothing disable them
@@ -1911,6 +1924,7 @@ AC_CONFIG_FILES([	Makefile
 			docs/Makefile docs/libstatgrab/Makefile docs/statgrab/Makefile docs/saidar/Makefile
 			tests/Makefile tests/testlib/Makefile tests/single_threaded/Makefile tests/multi_threaded/Makefile
 			tests/unity/Makefile
+			tests/cmocka/Makefile
 			examples/Makefile
 			libstatgrab.pc src/statgrab/statgrab-make-mrtg-config src/statgrab/statgrab-make-mrtg-index])
 
