@@ -66,7 +66,7 @@ AC_DEFUN([_AX_CHECK_TYPE_FMT], [AC_LANG_PROGRAM([AC_INCLUDES_DEFAULT([$3])],
 
 dnl _AX_CHECK_TYPE_FMT([type], [includes])
 AC_DEFUN([_AX_SEARCH_TYPE_FMT], [
-  define([Name],[translit([$1], [ ], [_])])
+  m4_pushdef([Name],[translit([$1], [ ], [_])])
   AC_COMPILE_IFELSE([_AX_CHECK_TYPE_SIGN_CHECK([$1], [$2])], [
     AC_COMPILE_IFELSE([_AX_CHECK_TYPE_SIZE_CMP([$1], [unsigned int], [$2])], [
       AC_COMPILE_IFELSE([_AX_CHECK_TYPE_FMT([$1], [%u], [$2])], [ax_cv_type_fmt_[]Name[]="%u"])])
@@ -86,12 +86,13 @@ AC_DEFUN([_AX_SEARCH_TYPE_FMT], [
       AC_COMPILE_IFELSE([_AX_CHECK_TYPE_SIZE_CMP([$1], [long long], [$2])], [
         AC_COMPILE_IFELSE([_AX_CHECK_TYPE_FMT([$1], [%lld], [$2])], [ax_cv_type_fmt_[]Name[]="%lld"])])])
   ])
+  m4_popdef([Name])dnl
 ])
 
 dnl AX_CHECK_TYPE_FMT([type], [modifier], [includes])
 AC_DEFUN([AX_CHECK_TYPE_FMT], [
-  define([Name],[translit([$1], [ ], [_])])
-  define([NAME],[translit([$1], [ abcdefghijklmnopqrstuvwxyz], [_ABCDEFGHIJKLMNOPQRSTUVWXYZ])])
+  m4_pushdef([Name],[translit([$1], [ ], [_])])
+  m4_pushdef([NAME],[translit([$1], [ abcdefghijklmnopqrstuvwxyz], [_ABCDEFGHIJKLMNOPQRSTUVWXYZ])])
   AC_REQUIRE([AC_TYPE_][]NAME)dnl
   ifelse([], [$2], , [AC_REQUIRE([AX_ENABLE_DIECT_TYPE_FMT_SEARCH])])
   
@@ -108,6 +109,8 @@ AC_DEFUN([AX_CHECK_TYPE_FMT], [
 
   AS_IF([test ! "$ax_cv_type_fmt_[]Name"], [AC_MSG_WARN([Unable to find format string for $1])],
   [AC_DEFINE_UNQUOTED([FMT_[]NAME], ["$ax_cv_type_fmt_[]Name"], [Define FMT string for $1])])
+  m4_popdef([NAME])dnl
+  m4_popdef([Name])dnl
 ])
 
 dnl AX_CHECK_TYPES_FMT([types], [includes])
@@ -115,8 +118,8 @@ AC_DEFUN([AX_CHECK_TYPES_FMT], [m4_foreach_w([AX_Type], [$1], [
 AX_CHECK_TYPE_FMT(AX_Type, , [$2])])])
 
 AC_DEFUN([AX_CHECK_ALIGNOF], [
-  define([Name],[translit([$1], [ ], [_])])
-  define([NAME],[translit([$1], [ abcdefghijklmnopqrstuvwxyz], [_ABCDEFGHIJKLMNOPQRSTUVWXYZ])])
+  m4_pushdef([Name],[translit([$1], [ ], [_])])
+  m4_pushdef([NAME],[translit([$1], [ abcdefghijklmnopqrstuvwxyz], [_ABCDEFGHIJKLMNOPQRSTUVWXYZ])])
   AC_REQUIRE([AC_TYPE_UNSIGNED_LONG_LONG_INT])
   AC_CACHE_CHECK([whether $1 needs alignment helper], [ax_cv_alignment_helper_]Name, [
     AC_COMPILE_IFELSE([AC_LANG_PROGRAM([AC_INCLUDES_DEFAULT([$2])
@@ -144,4 +147,6 @@ size_t b;
 
   AS_IF([test "$ax_cv_alignment_helper_[]Name" = "no"],
     [AC_DEFINE([NAME[]_ALIGN_OK], [1], [Defined with a true value when $1 is well aligned])])
+  m4_popdef([NAME])dnl
+  m4_popdef([Name])dnl
 ])
