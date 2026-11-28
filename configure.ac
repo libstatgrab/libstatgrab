@@ -138,7 +138,7 @@ dnl AC_SEARCH_LIBS(connect, [inet])
 # Checks for library functions
 AC_FUNC_MALLOC
 AC_FUNC_GETMNTENT
-AC_CHECK_FUNCS([atoll bzero fcntl flock getloadavg getmntent getmntent_r seteuid setegid setresuid setresgid setvbuf statfs statvfs statvfs64 strerror_r strlcat strlcpy strndup strnlen vsprintf vsnprintf])
+AC_CHECK_FUNCS([alarm atoll bzero fcntl flock getloadavg getmntent getmntent_r seteuid setegid setresuid setresgid setvbuf statfs statvfs statvfs64 strerror_r strlcat strlcpy strndup strnlen vsprintf vsnprintf])
 AC_CHECK_DECLS([strlcat, strlcpy], , , [AC_INCLUDES_DEFAULT()])
 AS_IF([test "x${ac_cv_func_setvbuf}" != "xyes"], [AC_CHECK_FUNCS([setlinebuf])])
 
@@ -1654,6 +1654,27 @@ AS_IF(	[test "x$ENABLE_TESTS" != "xno"],
 		)
 	]
 )
+
+# Test suites run by "make check" in tests/: Unity always, the others when
+# their framework or linker feature is found.  Asking explicitly for one
+# that can't be built is an error, not a warning.
+
+AS_IF(	[test "x$ENABLE_TESTS" = "xno"],
+	[
+	],
+	[
+		dnl backtrace() for the test time limit (tests/testlib/test_timeout.h),
+		dnl only linked into the tests
+		AC_CHECK_HEADERS([execinfo.h])
+		ax_safe_libs="$LIBS"
+		AC_SEARCH_LIBS([backtrace], [execinfo], [
+			AC_DEFINE([HAVE_BACKTRACE], 1, [Define when backtrace() is available])
+			AS_IF([test "x$ac_cv_search_backtrace" != "xnone required"], [BACKTRACE_LIBS="$ac_cv_search_backtrace"])
+		])
+		LIBS="$ax_safe_libs"
+	]
+)
+AC_SUBST([BACKTRACE_LIBS])
 
 # Check if the user wants to turn on setgid binaries
 # If they specify nothing disable them

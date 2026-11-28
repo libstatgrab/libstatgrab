@@ -3,6 +3,8 @@
 
 SUBDIRS = testlib $(tests_dirs)
 
+EXTRA_DIST = tests.am
+
 tests_dirs = single_threaded $(threaded_tests_dirs)
 if ENABLE_THREADS
 threaded_tests_dirs = multi_threaded
