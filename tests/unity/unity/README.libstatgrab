@@ -1,0 +1,11 @@
+Unity unit test framework, bundled unmodified so the unit tests build on
+any C89 compiler without installing anything.
+
+Upstream:  https://github.com/ThrowTheSwitch/Unity
+Version:   v2.7.0 (commit b6763fbd9cedfacaa89e2ad9fd00d615a234e355)
+Tarball:   sha256 4de1f156678176416359b1aa344d3ae60055e5d6de7e2a5ec04ce4274082b434
+Files:     src/unity.c, src/unity.h, src/unity_internals.h, LICENSE.txt
+License:   MIT (see LICENSE.txt)
+
+To update, replace these files from a newer release and adjust the lines
+above.

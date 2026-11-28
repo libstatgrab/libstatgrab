@@ -1,7 +1,7 @@
 # Makefile for libstatgrab/docs
 # https://libstatgrab.org/
 
-SUBDIRS = testlib $(tests_dirs)
+SUBDIRS = testlib $(tests_dirs) unity
 
 EXTRA_DIST = tests.am
 
