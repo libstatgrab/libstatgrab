@@ -1,7 +1,7 @@
 #!/bin/sh
 # Install only the packages needed to build and test the release tarball.  The
-# tarball already contains generated configure/doc files, so autotools/docbook
-# tools are intentionally not installed on every test guest.
+# tarball already contains generated configure/doc files, so autotools and
+# asciidoctor are intentionally not installed on every test guest.
 set -eu
 
 as_root()
