@@ -1659,10 +1659,12 @@ AS_IF(	[test "x$ENABLE_TESTS" != "xno"],
 # their framework or linker feature is found.  Asking explicitly for one
 # that can't be built is an error, not a warning.
 AX_CHECK_WITH_LIB([cmocka],[check])
+AX_CHECK_WITH_LIB([gtest],[check])
 
 AS_IF(	[test "x$ENABLE_TESTS" = "xno"],
 	[
 		AS_IF([test "x$ax_with_libcmocka" = "xyes"], [AC_MSG_ERROR([--with-cmocka needs tests, but they are disabled])])
+		AS_IF([test "x$ax_with_libgtest" = "xyes"], [AC_MSG_ERROR([--with-gtest needs tests, but they are disabled])])
 	],
 	[
 		dnl backtrace() for the test time limit (tests/testlib/test_timeout.h),
@@ -1684,10 +1686,20 @@ AC_INCLUDES_DEFAULT
 			WITH_CMOCKA=1
 			AC_MSG_NOTICE([enabling cmocka tests (LIBS="$LIBS_CMOCKA")])
 		])
+
+		AC_LANG_PUSH([C++])
+		AX_CHECK_LIB_FLAGS([gtest], [], [int argc = 0; testing::InitGoogleTest(&argc, (char **)0);], [
+#include <gtest/gtest.h>
+		], [gtest >= 1.10], [
+			WITH_GTEST=1
+			AC_MSG_NOTICE([enabling GoogleTest tests (LIBS="$LIBS_GTEST")])
+		])
+		AC_LANG_POP([C++])
 	]
 )
 AC_SUBST([BACKTRACE_LIBS])
 AM_CONDITIONAL(CMOCKA_TESTS, [test "x$WITH_CMOCKA" = "x1"])
+AM_CONDITIONAL(GTEST_TESTS, [test "x$WITH_GTEST" = "x1"])
 
 # Check if the user wants to turn on setgid binaries
 # If they specify nothing disable them
@@ -1925,6 +1937,7 @@ AC_CONFIG_FILES([	Makefile
 			tests/Makefile tests/testlib/Makefile tests/single_threaded/Makefile tests/multi_threaded/Makefile
 			tests/unity/Makefile
 			tests/cmocka/Makefile
+			tests/gtest/Makefile
 			examples/Makefile
 			libstatgrab.pc src/statgrab/statgrab-make-mrtg-config src/statgrab/statgrab-make-mrtg-index])
 
