@@ -52,3 +52,6 @@ tests/single_threaded/full_stats.t
 tests/testlib/libtestlib.a
 stamp-h1
 INSTALL
+docs/*/*.1
+docs/*/*.3
+docs/*/*.html

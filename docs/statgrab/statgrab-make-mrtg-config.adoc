@@ -1,0 +1,47 @@
+= statgrab-make-mrtg-config(1)
+:doctype: manpage
+:manmanual: libstatgrab
+:mansource: libstatgrab
+:table-caption!:
+:example-caption!:
+
+== NAME
+
+statgrab-make-mrtg-config - generates MRTG configuration
+
+== SYNOPSIS
+
+[verse]
+*statgrab-make-mrtg-config* [OPTION]...
+
+== DESCRIPTION
+
+*statgrab-make-mrtg-config* generates MRTG configuration from statgrab output and writes it to stdout.
+
+== OPTIONS
+
+The following options are supported.
+
+*--no-header*::
+Don\'t print MRTG global options; useful if you want to include the output of this script in another MRTG config file
+
+*--workdir* _PATH_::
+Use PATH for MRTG\'s WorkDir option
+
+*--statgrab* _PATH_::
+Specify location of statgrab binary (default "statgrab")
+
+*--help*::
+Display help and exit
+
+== SEE ALSO
+
+xref:statgrab.adoc[*statgrab*(1)] xref:statgrab-make-mrtg-index.adoc[*statgrab-make-mrtg-index*(1)]
+
+== AUTHORS
+
+This man page was derived from the man page written by Bartosz Fenski for the Debian GNU/Linux distribution.
+
+== WEBSITE
+
+https://libstatgrab.org/

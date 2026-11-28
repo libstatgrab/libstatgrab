@@ -1,0 +1,41 @@
+= statgrab-make-mrtg-index(1)
+:doctype: manpage
+:manmanual: libstatgrab
+:mansource: libstatgrab
+:table-caption!:
+:example-caption!:
+
+== NAME
+
+statgrab-make-mrtg-index - generates MRTG configuration
+
+== SYNOPSIS
+
+[verse]
+*statgrab-make-mrtg-index* [OPTION]... [CONFIGFILE]...
+
+== DESCRIPTION
+
+*statgrab-make-mrtg-index* generates an XHTML index page from MRTG configuration files specified on the command line or read from stdin.
+
+== OPTIONS
+
+The following options are supported.
+
+*--title* _TITLE_::
+Use TITLE as the title of the generated page
+
+*--help*::
+Display help and exit
+
+== SEE ALSO
+
+xref:statgrab.adoc[*statgrab*(1)] xref:statgrab-make-mrtg-config.adoc[*statgrab-make-mrtg-config*(1)]
+
+== AUTHORS
+
+This man page was derived from the man page written by Bartosz Fenski for the Debian GNU/Linux distribution.
+
+== WEBSITE
+
+https://libstatgrab.org/
