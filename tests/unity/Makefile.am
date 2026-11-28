@@ -15,11 +15,12 @@ LDADD = libunity.a $(libstatgrab_check) $(test_libs)
 check_LIBRARIES = libunity.a
 libunity_a_SOURCES = unity/unity.c unity/unity.h unity/unity_internals.h
 
-unity_tests = test_vector
+unity_tests = test_vector test_tools
 
 check_PROGRAMS = $(unity_tests)
 TESTS = $(unity_tests)
 
 test_vector_SOURCES = test_vector.c
+test_tools_SOURCES = test_tools.c
 
 EXTRA_DIST = unity/LICENSE.txt unity/README.libstatgrab
