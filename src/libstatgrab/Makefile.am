@@ -18,6 +18,12 @@ endif
 libstatgrab_la_SOURCES =	cpu_stats.c disk_stats.c load_stats.c memory_stats.c network_stats.c os_info.c page_stats.c process_stats.c swap_stats.c user_stats.c \
 				tools.c vector.c error.c globals.c $(libstatgrab_la_MINGWSOURCES)
 
+# The same objects once more as a convenience library, for the tests in
+# tests/ that need libstatgrab's internal symbols (hidden in libstatgrab.la)
+# or link it statically (tests/wrap). Only built by "make check".
+check_LTLIBRARIES = libstatgrab_check.la
+libstatgrab_check_la_SOURCES = $(libstatgrab_la_SOURCES)
+
 noinst_HEADERS = error.h globals.h trace.h tools.h vector.h win32.h
 
 EXTRA_DIST = statgrab.h.in

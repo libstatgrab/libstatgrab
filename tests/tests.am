@@ -1,0 +1,24 @@
+# Rules shared by the test suites run by "make check"
+# (tests/unity, tests/cmocka, tests/gtest, tests/wrap)
+# https://libstatgrab.org/
+
+AM_CPPFLAGS = -I$(top_builddir) \
+	      -I$(top_srcdir)/src/libstatgrab -I$(top_builddir)/src/libstatgrab \
+	      -I$(top_srcdir)/tests/testlib \
+	      $(PTHREAD_CFLAGS) @CLIBFLAGS@
+
+# names in timeout backtraces (tests/testlib/test_timeout.h)
+AM_LDFLAGS = -export-dynamic
+test_libs = $(BACKTRACE_LIBS) $(PTHREAD_LIBS) @LINKFLAGS@
+
+# libstatgrab's objects as a convenience library: internal symbols visible,
+# linked statically into the test (see src/libstatgrab/Makefile.am)
+libstatgrab_check = $(top_builddir)/src/libstatgrab/libstatgrab_check.la
+# the installed shape, for tests of the public API
+libstatgrab_shared = $(top_builddir)/src/libstatgrab/libstatgrab.la
+
+$(libstatgrab_check):
+	cd $(top_builddir)/src/libstatgrab && $(MAKE) $(AM_MAKEFLAGS) libstatgrab_check.la
+
+$(libstatgrab_shared):
+	cd $(top_builddir)/src/libstatgrab && $(MAKE) $(AM_MAKEFLAGS) libstatgrab.la
