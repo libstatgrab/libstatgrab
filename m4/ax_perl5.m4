@@ -34,11 +34,11 @@ AC_DEFUN([AX_PROG_PERL5],
 	AC_REQUIRE([_AX_PROG_PERL_ARGS])
 
 	AC_CACHE_CHECK([for applicable perl5 interpreter], [ax_cv_perl5_prog], [
-		define([PERL5_INTERPRETER_LIST], m4_ifnblank([$1], $1, [perl5 perl]))
-		define([PERL5_INCLUDES], m4_ifnblank([$2], m4_combine([ ], [-I], [], m4_do([m4_echo], m4_split([$2])))))
-		define([PERL5_VERSION_CHECK], m4_ifnblank([$3], [-e 'use $3;']))
-		define([PERL5_MODULES_CHECK], [m4_ifnblank([$4], m4_map_args_sep([_AX_BUILD_MODULE_TEST_CODE(], [)], [], $4))])
-		define([PERL5_CMDLINE], m4_normalize( m4_join([ ], PERL5_INCLUDES, PERL5_VERSION_CHECK, PERL5_MODULES_CHECK, [-V])))
+		m4_pushdef([PERL5_INTERPRETER_LIST], m4_ifnblank([$1], $1, [perl5 perl]))
+		m4_pushdef([PERL5_INCLUDES], m4_ifnblank([$2], m4_combine([ ], [-I], [], m4_do([m4_echo], m4_split([$2])))))
+		m4_pushdef([PERL5_VERSION_CHECK], m4_ifnblank([$3], [-e 'use $3;']))
+		m4_pushdef([PERL5_MODULES_CHECK], [m4_ifnblank([$4], m4_map_args_sep([_AX_BUILD_MODULE_TEST_CODE(], [)], [], $4))])
+		m4_pushdef([PERL5_CMDLINE], m4_normalize( m4_join([ ], PERL5_INCLUDES, PERL5_VERSION_CHECK, PERL5_MODULES_CHECK, [-V])))
 
 		AC_PATH_PROGS_FEATURE_CHECK([ax_perl5_prog], PERL5_INTERPRETER_LIST, [
 			output=`$ac_path_ax_perl5_prog PERL5_CMDLINE 2>/dev/null`
@@ -50,11 +50,11 @@ AC_DEFUN([AX_PROG_PERL5],
 		], [ax_perl5_prog="none"])
 		ax_cv_perl5_prog="$ax_perl5_prog"
 
-		undefine([PERL5_INTERPRETER_LIST])
-		undefine([PERL5_INCLUDES])
-		undefine([PERL5_VERSION_CHECK])
-		undefine([PERL5_MODULES_CHECK])
-		undefine([PERL5_CMDLINE])
+		m4_popdef([PERL5_INTERPRETER_LIST])
+		m4_popdef([PERL5_INCLUDES])
+		m4_popdef([PERL5_VERSION_CHECK])
+		m4_popdef([PERL5_MODULES_CHECK])
+		m4_popdef([PERL5_CMDLINE])
 	])
 	PERL5="$ax_cv_perl5_prog"
 	AC_SUBST(PERL5)
