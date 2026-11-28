@@ -27,12 +27,10 @@ sg_error **sg_free_load_stats**(sg_load_stats {asterisk}__data__);
 These calls returns a pointer to a buffer containing information about cumulated machine load.
 
 .API Shortcut
-[cols="3*",options="header"]
-|===
-|function |returns |data owner
-|sg_get_load_stats |`sg_load_stats` {asterisk} |libstatgrab (thread local)
-|sg_get_load_stats_r |`sg_load_stats` {asterisk} |caller
-|===
+*sg_get_load_stats*::
+returns `sg_load_stats` {asterisk}, owned by libstatgrab (thread local)
+*sg_get_load_stats_r*::
+returns `sg_load_stats` {asterisk}, owned by caller
 
 The `sg_load_stats` buffer received from *sg_get_load_stats_r*() must be freed using *sg_free_load_stats*() when not needed any more. The caller is responsible for doing it.
 

@@ -27,12 +27,10 @@ sg_error **sg_free_host_info**(sg_host_info {asterisk}__data__);
 These calls return details on the operating system and the machine it\'s running on.
 
 .API Shortcut
-[cols="3*",options="header"]
-|===
-|function |returns |data owner
-|sg_get_host_info |`sg_host_info` {asterisk} |libstatgrab (thread local)
-|sg_get_host_info_r |`sg_host_info` {asterisk} |caller
-|===
+*sg_get_host_info*::
+returns `sg_host_info` {asterisk}, owned by libstatgrab (thread local)
+*sg_get_host_info_r*::
+returns `sg_host_info` {asterisk}, owned by caller
 
 The `sg_host_info` buffer received from *sg_get_host_info_r*() must be freed using *sg_free_host_info*() when not needed any more. The caller is responsible for doing it.
 

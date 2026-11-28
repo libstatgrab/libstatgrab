@@ -41,15 +41,16 @@ The *sg_get_fs_stats* functions provide statistics of mounted file systems. Both
 The *sg_get_fs_stats*() and *sg_get_fs_stats_r*() functions deliver the file system statistics of the moment the function is called. The *sg_get_fs_stats_diff*() and *sg_get_fs_stats_diff_between*() deliver the difference between two calls of *sg_get_fs_stats*() or *sg_get_fs_stats_r*(), respectively.
 
 .API Shortcut
-[cols="3*",options="header"]
-|===
-|function |returns |data owner
-|sg_get_fs_stats |`sg_fs_stats` {asterisk} |libstatgrab (thread local)
-|sg_get_fs_stats_r |`sg_fs_stats` {asterisk} |caller
-|sg_get_fs_stats_diff |`sg_fs_stats` {asterisk} |libstatgrab (thread local)
-|sg_get_fs_stats_diff_between |`sg_fs_stats` {asterisk} |caller
-|sg_get_valid_filesystems |char {asterisk}{asterisk} |libstatgrab (global)
-|===
+*sg_get_fs_stats*::
+returns `sg_fs_stats` {asterisk}, owned by libstatgrab (thread local)
+*sg_get_fs_stats_r*::
+returns `sg_fs_stats` {asterisk}, owned by caller
+*sg_get_fs_stats_diff*::
+returns `sg_fs_stats` {asterisk}, owned by libstatgrab (thread local)
+*sg_get_fs_stats_diff_between*::
+returns `sg_fs_stats` {asterisk}, owned by caller
+*sg_get_valid_filesystems*::
+returns char {asterisk}{asterisk}, owned by libstatgrab (global)
 
 The `sg_fs_stats` vectors received from *sg_get_fs_stats_r*() or *sg_get_fs_stats_diff_between*() must be freed using *sg_free_fs_stats*() when not needed anymore. The caller is responsible for doing it.
 

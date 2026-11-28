@@ -33,14 +33,14 @@ The page stats module deliver the number of pages swapped in and out, either sin
 The *sg_get_page_stats_diff*() function calculates the difference between the last call to the function *sg_get_page_stats*() in this thread (the statistics of the earlier call are saved and *sg_get_page_stats*() is called immediately after this).
 
 .API Shortcut
-[cols="3*",options="header"]
-|===
-|function |returns |data owner
-|sg_get_page_stats |`sg_page_stats` {asterisk} |libstatgrab (thread local)
-|sg_get_page_stats_r |`sg_page_stats` {asterisk} |caller
-|sg_get_page_stats_diff |`sg_page_stats` {asterisk} |libstatgrab (thread local)
-|sg_get_page_stats_diff_between |`sg_page_stats` {asterisk} |caller
-|===
+*sg_get_page_stats*::
+returns `sg_page_stats` {asterisk}, owned by libstatgrab (thread local)
+*sg_get_page_stats_r*::
+returns `sg_page_stats` {asterisk}, owned by caller
+*sg_get_page_stats_diff*::
+returns `sg_page_stats` {asterisk}, owned by libstatgrab (thread local)
+*sg_get_page_stats_diff_between*::
+returns `sg_page_stats` {asterisk}, owned by caller
 
 The `sg_page_stats` buffer received from *sg_get_page_stats_r*() and the *sg_get_page_stats_diff_between*() must be freed using *sg_free_page_stats*() when not needed any more. The caller is responsible for doing it.
 

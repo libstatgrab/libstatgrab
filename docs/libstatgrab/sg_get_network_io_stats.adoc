@@ -35,14 +35,14 @@ The *sg_get_network_io_stats* functions provide network interface I/O statistics
 The *sg_get_network_io_stats*() and *sg_get_network_io_stats_r*() functions deliver the I/O-statistics since the interface has been attached to the system. The *sg_get_network_io_stats_diff*() and *sg_get_network_io_stats_diff_between*() deliver the difference between two calls of *sg_get_network_io_stats*() or *sg_get_network_io_stats_r*(), respectively.
 
 .API Shortcut
-[cols="3*",options="header"]
-|===
-|function |returns |data owner
-|sg_get_network_io_stats |sg_network_io_stats {asterisk} |libstatgrab (thread local)
-|sg_get_network_io_stats_r |sg_network_io_stats {asterisk} |caller
-|sg_get_network_io_stats_diff |sg_network_io_stats {asterisk} |libstatgrab (thread local)
-|sg_get_network_io_stats_diff_between |sg_network_io_stats {asterisk} |caller
-|===
+*sg_get_network_io_stats*::
+returns sg_network_io_stats {asterisk}, owned by libstatgrab (thread local)
+*sg_get_network_io_stats_r*::
+returns sg_network_io_stats {asterisk}, owned by caller
+*sg_get_network_io_stats_diff*::
+returns sg_network_io_stats {asterisk}, owned by libstatgrab (thread local)
+*sg_get_network_io_stats_diff_between*::
+returns sg_network_io_stats {asterisk}, owned by caller
 
 `sg_network_io_stats` vectors received from *sg_get_network_io_stats_r*() or *sg_get_network_io_stats_diff_between*() must be freed using *sg_free_network_io_stats*() when not needed any more. The caller is responsible for doing it.
 

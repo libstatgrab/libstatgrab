@@ -32,12 +32,10 @@ Both, *sg_init*() and *sg_shutdown*() use a counter to prevent to early destruct
 
 For proper thread support, *sg_lock_mutex*() and *sg_unlock_mutex*() are available to allow locking system functions which aren\'t thread safe. While it\'s generally not the wisest idea to mix calls to the statgrab library and similar calls to the system library, it is possible to protect known unsafe functions. There\'s currently one system API known to be not thread-safe: accessing `utmp`. The other non-threadsafe functionality used by the statgrab library is the global component management during initialisation (e.g. counting the number of calls to *sg_init*() to prevent first call to *sg_shutdown*() leaves the library in an unusable status).
 
-[cols="2*",options="header"]
-|===
-|Mutex name |Protects
-|statgrab |statgrab library globals
-|utmp |accessing login records
-|===
+`statgrab`::
+statgrab library globals
+`utmp`::
+accessing login records
 
 There\'s currently no way to get a list of used mutex names, so beg that any author which adds more semaphores to guard implementations is fair enough to add them here.
 

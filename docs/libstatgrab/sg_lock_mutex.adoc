@@ -26,14 +26,14 @@ sg_error **sg_unlock_mutex**(char const {asterisk}__mutex_name__);
 
 Both functions return a statgrab error code.
 
-[cols="2*",options="header"]
-|===
-|error code |description
-|SG_ERROR_NONE |No error
-|SG_ERROR_INVALID_ARGUMENT |Unknown name for mutex
-|SG_ERROR_MUTEX_LOCK |thread library error, error code is set with the delivered value
-|SG_ERROR_MUTEX_UNLOCK |thread library error, error code is set with the delivered value
-|===
+`SG_ERROR_NONE`::
+No error
+`SG_ERROR_INVALID_ARGUMENT`::
+Unknown name for mutex
+`SG_ERROR_MUTEX_LOCK`::
+thread library error, error code is set with the delivered value
+`SG_ERROR_MUTEX_UNLOCK`::
+thread library error, error code is set with the delivered value
 
 == SEE ALSO
 
