@@ -1660,11 +1660,18 @@ AS_IF(	[test "x$ENABLE_TESTS" != "xno"],
 # that can't be built is an error, not a warning.
 AX_CHECK_WITH_LIB([cmocka],[check])
 AX_CHECK_WITH_LIB([gtest],[check])
+AC_ARG_ENABLE(wrap-tests,
+[  --enable-wrap-tests     enable tests faking libc functions via the linker's --wrap (default: if supported)
+  --disable-wrap-tests    disable tests faking libc functions via the linker's --wrap],
+	[ENABLE_WRAP_TESTS="${enableval}"],
+	[ENABLE_WRAP_TESTS="check"]
+)
 
 AS_IF(	[test "x$ENABLE_TESTS" = "xno"],
 	[
 		AS_IF([test "x$ax_with_libcmocka" = "xyes"], [AC_MSG_ERROR([--with-cmocka needs tests, but they are disabled])])
 		AS_IF([test "x$ax_with_libgtest" = "xyes"], [AC_MSG_ERROR([--with-gtest needs tests, but they are disabled])])
+		AS_IF([test "x$ENABLE_WRAP_TESTS" = "xyes"], [AC_MSG_ERROR([--enable-wrap-tests needs tests, but they are disabled])])
 	],
 	[
 		dnl backtrace() for the test time limit (tests/testlib/test_timeout.h),
@@ -1695,11 +1702,32 @@ AC_INCLUDES_DEFAULT
 			AC_MSG_NOTICE([enabling GoogleTest tests (LIBS="$LIBS_GTEST")])
 		])
 		AC_LANG_POP([C++])
+
+		AS_IF(	[test "x$ENABLE_WRAP_TESTS" != "xno"],
+			[
+				AC_MSG_CHECKING([whether the linker supports --wrap])
+				ax_safe_ldflags="$LDFLAGS"
+				LDFLAGS="$LDFLAGS -Wl,--wrap=fopen"
+				AC_LINK_IFELSE([AC_LANG_PROGRAM([[
+#include <stdio.h>
+FILE *__real_fopen(const char *path, const char *mode);
+FILE *__wrap_fopen(const char *path, const char *mode) { return __real_fopen(path, mode); }
+				]], [[return NULL == fopen("/", "r");]])],
+					[AC_MSG_RESULT([yes]); WITH_WRAP_TESTS=1],
+					[AC_MSG_RESULT([no])]
+				)
+				LDFLAGS="$ax_safe_ldflags"
+				AS_IF(	[test "x$ENABLE_WRAP_TESTS" = "xyes" -a "x$WITH_WRAP_TESTS" != "x1"],
+					[AC_MSG_ERROR([--enable-wrap-tests needs a linker supporting --wrap])]
+				)
+			]
+		)
 	]
 )
 AC_SUBST([BACKTRACE_LIBS])
 AM_CONDITIONAL(CMOCKA_TESTS, [test "x$WITH_CMOCKA" = "x1"])
 AM_CONDITIONAL(GTEST_TESTS, [test "x$WITH_GTEST" = "x1"])
+AM_CONDITIONAL(WRAP_TESTS, [test "x$WITH_WRAP_TESTS" = "x1"])
 
 # Check if the user wants to turn on setgid binaries
 # If they specify nothing disable them
@@ -1938,6 +1966,7 @@ AC_CONFIG_FILES([	Makefile
 			tests/unity/Makefile
 			tests/cmocka/Makefile
 			tests/gtest/Makefile
+			tests/wrap/Makefile
 			examples/Makefile
 			libstatgrab.pc src/statgrab/statgrab-make-mrtg-config src/statgrab/statgrab-make-mrtg-index])
 
