@@ -26,7 +26,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y \
-            autoconf automake libtool pkg-config docbook2x libncurses-dev make
+            autoconf automake libtool pkg-config libncurses-dev make
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4

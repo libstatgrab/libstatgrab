@@ -13,7 +13,7 @@ However, if you're here, you might be after the latest code, in which case you'l
 
 ## Building from source
 
-Starting from a Git checkout there are a few things that need to be done before the normal build procedure. These require autoconf, automake, and libtool to be installed. If you want the manual pages you'll also need docbook2X.
+Starting from a Git checkout there are a few things that need to be done before the normal build procedure. These require autoconf, automake, and libtool to be installed. If you want the manual pages you'll also need Asciidoctor.
 
 Then run the following;
 

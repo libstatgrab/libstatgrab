@@ -63,8 +63,9 @@ several options to improve it.
   http://log4cplus.sourceforge.net/
   Note that libstatgrab doesn't enable its logging automatically,
   the using applications must do it.
-* Manpages can be built automatically when docbook2x is installed.
-  See http://docbook2x.sourceforge.net/
+* Manpages can be built automatically when Asciidoctor is installed;
+  "make html" and "make install-html" build and install the same
+  documentation as HTML. See https://asciidoctor.org/
 * On Linux it might be necessary to install the ncurses-dev (or
   equivalent) package to build saidar.
 

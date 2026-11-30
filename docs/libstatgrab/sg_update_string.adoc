@@ -1,0 +1,51 @@
+= sg_update_string(3)
+:doctype: manpage
+:manmanual: libstatgrab
+:mansource: libstatgrab
+:table-caption!:
+:example-caption!:
+
+== NAME
+
+sg_update_string, sg_lupdate_string, sg_update_mem, sg_concat_string - update dynamically allocated strings and buffers
+
+== SYNOPSIS
+
+[subs="+quotes,+attributes"]
+----
+*#include "tools.h"*
+
+sg_error **sg_update_string**(char {asterisk}{asterisk}__dest__, const char {asterisk}__src__);
+
+sg_error **sg_lupdate_string**(char {asterisk}{asterisk}__dest__, const char {asterisk}__src__, size_t __maxlen__);
+
+sg_error **sg_update_mem**(void {asterisk}{asterisk}__dest__, const void {asterisk}__src__, size_t __len__);
+
+sg_error **sg_concat_string**(char {asterisk}{asterisk}__dest__, const char {asterisk}__src__);
+----
+
+== DESCRIPTION
+
+These functions manage the dynamically allocated strings and buffers inside the statistics structures, e.g. `process_name` in `sg_process_stats`. _dest_ points to the pointer being updated; that pointer is either NULL or was allocated by one of these functions before. The buffer is reallocated as needed, so the result is owned by the caller and freed with *free*().
+
+*sg_update_string*() replaces the string _dest_ points to with a copy of _src_. If _src_ is NULL, the string is freed and set to NULL.
+
+*sg_lupdate_string*() does the same, but copies at most _maxlen_ characters of _src_ and always terminates the copy. It is meant for buffers which aren\'t necessarily terminated, such as the fixed size fields of login records or the result of *readlink*().
+
+*sg_update_mem*() replaces the buffer _dest_ points to with a copy of the _len_ bytes at _src_. If _src_ is NULL, the buffer is freed and set to NULL.
+
+*sg_concat_string*() appends _src_ to the string _dest_ points to.
+
+== RETURN VALUES
+
+All functions return `SG_ERROR_NONE` on success.
+
+If the memory can\'t be allocated, they return `SG_ERROR_MALLOC` and leave the pointer _dest_ points to unchanged. *sg_concat_string*() returns `SG_ERROR_INVALID_ARGUMENT` when _dest_ is NULL. In both cases the error condition is set as well, see xref:sg_get_error.adoc[*sg_get_error*(3)].
+
+== SEE ALSO
+
+xref:libstatgrab.adoc[*statgrab*(3)] xref:sg_internal-intro.adoc[*sg_internal-intro*(3)] xref:sg_set_error.adoc[*sg_set_error*(3)] xref:sg_vector_create.adoc[*sg_vector_create*(3)]
+
+== WEBSITE
+
+https://libstatgrab.org/

@@ -1,0 +1,33 @@
+= sg_internal-intro(3)
+:doctype: manpage
+:manmanual: libstatgrab
+:mansource: libstatgrab
+:table-caption!:
+:example-caption!:
+
+== NAME
+
+sg_internal-intro - get system statistics
+
+== SYNOPSIS
+
+[subs="+quotes,+attributes"]
+----
+*#include "tools.h"*
+----
+
+== DESCRIPTION
+
+The statgrab library is organised into components, whereby each component contains interrelated functions. Other components are made known to the globals component by filling a `sg_comp_init` structure and appending it to the list `comp_info` in `src/libstatgrab/globals.c`. See xref:sg_comp_init.adoc[*sg_comp_init*(3)] for details.
+
+The error managing component is a mixed one, partially public (getting error status), partially private (modifying error status). The last error is held per thread once error component initialisation is run once.
+
+The memory management is done by the vector and tools components. The memory management covers optimised vector management (creating, resizing, freeing, comparing, ...) and dynamic storage management (improved string management).
+
+== SEE ALSO
+
+xref:libstatgrab.adoc[*libstatgrab*(3)] xref:sg_intro.adoc[*sg_intro*(3)] xref:sg_set_error.adoc[*sg_set_error*(3)] xref:sg_comp_init.adoc[*sg_comp_init*(3)] xref:sg_vector_create.adoc[*sg_vector_create*(3)] xref:sg_update_string.adoc[*sg_update_string*(3)]
+
+== WEBSITE
+
+https://libstatgrab.org/

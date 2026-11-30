@@ -1,0 +1,62 @@
+# Rules shared by docs/*/Makefile.am
+# https://libstatgrab.org/
+#
+# Each includer defines doc_sources (the AsciiDoc pages of its directory),
+# doc_subdir (its directory below htmldir) and, if MANPAGES, the dist_manN_MANS
+# built from doc_sources.  Alias pages are not listed anywhere: they are
+# created on install from the NAME section of each page.
+
+SUFFIXES = .adoc .1 .3 .html
+
+EXTRA_DIST = $(doc_sources)
+
+doc_html = $(doc_sources:.adoc=.html)
+
+if BUILD_MANPAGES
+MAINTAINERCLEANFILES = $(MANS)
+CLEANFILES = $(doc_html)
+
+.adoc.1:
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/docs/adoc2man.sh "$(ASCIIDOCTOR)" $< $@
+
+.adoc.3:
+	$(AM_V_GEN)$(SHELL) $(top_srcdir)/docs/adoc2man.sh "$(ASCIIDOCTOR)" $< $@
+
+.adoc.html:
+	$(AM_V_GEN)$(ASCIIDOCTOR) -b html5 -o $@ $<
+
+html-local: $(doc_html)
+
+install-html-local: html-local
+	@$(NORMAL_INSTALL)
+	$(MKDIR_P) "$(DESTDIR)$(htmldir)/$(doc_subdir)"
+	@for p in $(doc_html); do \
+	  echo " $(INSTALL_DATA) $$p '$(DESTDIR)$(htmldir)/$(doc_subdir)'"; \
+	  $(INSTALL_DATA) $$p "$(DESTDIR)$(htmldir)/$(doc_subdir)" || exit 1; \
+	done
+else
+html-local:
+	@echo "HTML documentation needs asciidoctor, see configure --enable-man" >&2; exit 1
+endif
+
+uninstall-local:
+	@$(NORMAL_UNINSTALL)
+	@for p in $(doc_html); do \
+	  rm -f "$(DESTDIR)$(htmldir)/$(doc_subdir)/$$p"; \
+	done
+
+if MANPAGES
+install-data-hook:
+	@$(NORMAL_INSTALL)
+	@pages=; for p in $(MANS); do \
+	  if test -f $$p; then pages="$$pages $$p"; else pages="$$pages $(srcdir)/$$p"; fi; \
+	done; \
+	AWK="$(AWK)" $(SHELL) $(top_srcdir)/docs/man-aliases.sh install "$(DESTDIR)$(mandir)" $$pages
+
+uninstall-hook:
+	@$(NORMAL_UNINSTALL)
+	@pages=; for p in $(MANS); do \
+	  if test -f $$p; then pages="$$pages $$p"; else pages="$$pages $(srcdir)/$$p"; fi; \
+	done; \
+	AWK="$(AWK)" $(SHELL) $(top_srcdir)/docs/man-aliases.sh uninstall "$(DESTDIR)$(mandir)" $$pages
+endif

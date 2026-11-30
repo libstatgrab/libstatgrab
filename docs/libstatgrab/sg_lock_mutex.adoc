@@ -1,0 +1,44 @@
+= sg_lock_mutex(3)
+:doctype: manpage
+:manmanual: libstatgrab
+:mansource: libstatgrab
+:table-caption!:
+:example-caption!:
+
+== NAME
+
+sg_lock_mutex, sg_unlock_mutex - guard not MT-safe system API
+
+== SYNOPSIS
+
+[subs="+quotes,+attributes"]
+----
+*#include <statgrab.h>*
+
+sg_error **sg_lock_mutex**(char const {asterisk}__mutex_name__);
+
+sg_error **sg_unlock_mutex**(char const {asterisk}__mutex_name__);
+----
+
+== DESCRIPTION
+
+== RETURN VALUES
+
+Both functions return a statgrab error code.
+
+`SG_ERROR_NONE`::
+No error
+`SG_ERROR_INVALID_ARGUMENT`::
+Unknown name for mutex
+`SG_ERROR_MUTEX_LOCK`::
+thread library error, error code is set with the delivered value
+`SG_ERROR_MUTEX_UNLOCK`::
+thread library error, error code is set with the delivered value
+
+== SEE ALSO
+
+xref:libstatgrab.adoc[*statgrab*(3)]
+
+== WEBSITE
+
+https://libstatgrab.org/
