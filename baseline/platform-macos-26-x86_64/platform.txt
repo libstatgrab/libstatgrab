@@ -1,4 +1,4 @@
-Darwin iad01-dz251-7af60c1c-36a7-4394-a4aa-08eebdc52a91-12A3F23FC077.local 25.6.0 Darwin Kernel Version 25.6.0: Sat Jul 11 15:22:40 PDT 2026; root:xnu-12377.161.13~4/RELEASE_X86_64 x86_64
+Darwin sjc20-av646-a77f89b3-85a8-425c-820c-5fd8ee7651e6-DED1547F9B14.local 25.6.0 Darwin Kernel Version 25.6.0: Sat Jul 11 15:22:40 PDT 2026; root:xnu-12377.161.13~4/RELEASE_X86_64 x86_64
 --- sw_vers ---
 ProductName:		macOS
 ProductVersion:		26.6.1

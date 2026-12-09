@@ -1,4 +1,4 @@
-Darwin iad20-gt1023-62b09b0f-5a6e-441e-b666-cdd6af5ae0ac-629B726D2D13.local 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:00:07 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_VMAPPLE arm64
+Darwin sat12-bq158-4a4f055c-a9dd-4788-88f0-9b6f30dcdb89-A6D55882FE61.local 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:00:07 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_VMAPPLE arm64
 --- sw_vers ---
 ProductName:		macOS
 ProductVersion:		27.0.1
