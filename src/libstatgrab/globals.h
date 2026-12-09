@@ -318,6 +318,9 @@ void *sg_comp_get_tls(unsigned id);
 					*entries = VECTOR_ITEM_COUNT(comp##_glob->comp##_vectors[diffidx]); \
 				return name##_diff;	\
 			}				\
+			if( NULL == name##_now && comp##_glob->comp##_vectors[nowidx] ) \
+				/* keep the previous sample: the next call diffs against it */ \
+				*((sg_##name##_stats *)VECTOR_DATA(comp##_glob->comp##_vectors[nowidx])) = name##_last; \
 		}					\
 							\
 		WARN_LOG_FMT(#comp, #fn " failed with %s", sg_str_error(sg_get_error())); \
@@ -387,7 +390,9 @@ void *sg_comp_get_tls(unsigned id);
 							\
 			TRACE_LOG(#comp, "calling " #getfn "(NULL)"); \
 			if( ( NULL == getfn(NULL) ) && ( SG_ERROR_NONE != sg_get_error() ) ) { \
-				sg_vector_free( last );	\
+				/* keep the previous sample: the next call diffs against it */ \
+				sg_vector_free( comp##_glob->comp##_vectors[nowidx] ); \
+				comp##_glob->comp##_vectors[nowidx] = last; \
 				goto err_out;		\
 			}				\
 							\

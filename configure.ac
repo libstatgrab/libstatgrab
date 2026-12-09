@@ -142,7 +142,7 @@ dnl AC_SEARCH_LIBS(connect, [inet])
 # Checks for library functions
 AC_FUNC_MALLOC
 AC_FUNC_GETMNTENT
-AC_CHECK_FUNCS([atoll bzero fcntl flock getloadavg getmntent getmntent_r seteuid setegid setresuid setresgid setvbuf statfs statvfs statvfs64 strerror_r strlcat strlcpy strndup strnlen vsprintf vsnprintf])
+AC_CHECK_FUNCS([alarm atoll bzero fcntl flock getloadavg getmntent getmntent_r seteuid setegid setresuid setresgid setvbuf statfs statvfs statvfs64 strerror_r strlcat strlcpy strndup strnlen vsprintf vsnprintf])
 AC_CHECK_DECLS([strlcat, strlcpy], , , [AC_INCLUDES_DEFAULT()])
 AS_IF([test "x${ac_cv_func_setvbuf}" != "xyes"], [AC_CHECK_FUNCS([setlinebuf])])
 
@@ -1679,6 +1679,80 @@ AS_IF(	[test "x$ENABLE_TESTS" != "xno"],
 	]
 )
 
+# Test suites run by "make check" in tests/: Unity always, the others when
+# their framework or linker feature is found.  Asking explicitly for one
+# that can't be built is an error, not a warning.
+AX_CHECK_WITH_LIB([cmocka],[check])
+AX_CHECK_WITH_LIB([gtest],[check])
+AC_ARG_ENABLE(wrap-tests,
+[  --enable-wrap-tests     enable tests faking libc functions via the linker's --wrap (default: if supported)
+  --disable-wrap-tests    disable tests faking libc functions via the linker's --wrap],
+	[ENABLE_WRAP_TESTS="${enableval}"],
+	[ENABLE_WRAP_TESTS="check"]
+)
+
+AS_IF(	[test "x$ENABLE_TESTS" = "xno"],
+	[
+		AS_IF([test "x$ax_with_libcmocka" = "xyes"], [AC_MSG_ERROR([--with-cmocka needs tests, but they are disabled])])
+		AS_IF([test "x$ax_with_libgtest" = "xyes"], [AC_MSG_ERROR([--with-gtest needs tests, but they are disabled])])
+		AS_IF([test "x$ENABLE_WRAP_TESTS" = "xyes"], [AC_MSG_ERROR([--enable-wrap-tests needs tests, but they are disabled])])
+	],
+	[
+		dnl backtrace() for the test time limit (tests/testlib/test_timeout.h),
+		dnl only linked into the tests
+		AC_CHECK_HEADERS([execinfo.h])
+		ax_safe_libs="$LIBS"
+		AC_SEARCH_LIBS([backtrace], [execinfo], [
+			AC_DEFINE([HAVE_BACKTRACE], 1, [Define when backtrace() is available])
+			AS_IF([test "x$ac_cv_search_backtrace" != "xnone required"], [BACKTRACE_LIBS="$ac_cv_search_backtrace"])
+		])
+		LIBS="$ax_safe_libs"
+
+		AX_CHECK_LIB_FLAGS([cmocka], [], [_cmocka_run_group_tests], [
+AC_INCLUDES_DEFAULT
+#include <stdarg.h>
+#include <setjmp.h>
+#include <cmocka.h>
+		], [cmocka >= 1.1], [
+			WITH_CMOCKA=1
+			AC_MSG_NOTICE([enabling cmocka tests (LIBS="$LIBS_CMOCKA")])
+		])
+
+		AC_LANG_PUSH([C++])
+		AX_CHECK_LIB_FLAGS([gtest], [], [int argc = 0; testing::InitGoogleTest(&argc, (char **)0);], [
+#include <gtest/gtest.h>
+		], [gtest >= 1.10], [
+			WITH_GTEST=1
+			AC_MSG_NOTICE([enabling GoogleTest tests (LIBS="$LIBS_GTEST")])
+		])
+		AC_LANG_POP([C++])
+
+		AS_IF(	[test "x$ENABLE_WRAP_TESTS" != "xno"],
+			[
+				AC_MSG_CHECKING([whether the linker supports --wrap])
+				ax_safe_ldflags="$LDFLAGS"
+				LDFLAGS="$LDFLAGS -Wl,--wrap=fopen"
+				AC_LINK_IFELSE([AC_LANG_PROGRAM([[
+#include <stdio.h>
+FILE *__real_fopen(const char *path, const char *mode);
+FILE *__wrap_fopen(const char *path, const char *mode) { return __real_fopen(path, mode); }
+				]], [[return NULL == fopen("/", "r");]])],
+					[AC_MSG_RESULT([yes]); WITH_WRAP_TESTS=1],
+					[AC_MSG_RESULT([no])]
+				)
+				LDFLAGS="$ax_safe_ldflags"
+				AS_IF(	[test "x$ENABLE_WRAP_TESTS" = "xyes" -a "x$WITH_WRAP_TESTS" != "x1"],
+					[AC_MSG_ERROR([--enable-wrap-tests needs a linker supporting --wrap])]
+				)
+			]
+		)
+	]
+)
+AC_SUBST([BACKTRACE_LIBS])
+AM_CONDITIONAL(CMOCKA_TESTS, [test "x$WITH_CMOCKA" = "x1"])
+AM_CONDITIONAL(GTEST_TESTS, [test "x$WITH_GTEST" = "x1"])
+AM_CONDITIONAL(WRAP_TESTS, [test "x$WITH_WRAP_TESTS" = "x1"])
+
 # Check if the user wants to turn on setgid binaries
 # If they specify nothing disable them
 AC_ARG_ENABLE(setgid-binaries,
@@ -1913,6 +1987,10 @@ AC_CONFIG_FILES([	Makefile
 			src/Makefile src/libstatgrab/Makefile src/statgrab/Makefile src/saidar/Makefile
 			docs/Makefile docs/libstatgrab/Makefile docs/statgrab/Makefile docs/saidar/Makefile
 			tests/Makefile tests/testlib/Makefile tests/single_threaded/Makefile tests/multi_threaded/Makefile
+			tests/unity/Makefile
+			tests/cmocka/Makefile
+			tests/gtest/Makefile
+			tests/wrap/Makefile
 			examples/Makefile
 			libstatgrab.pc src/statgrab/statgrab-make-mrtg-config src/statgrab/statgrab-make-mrtg-index])
 
