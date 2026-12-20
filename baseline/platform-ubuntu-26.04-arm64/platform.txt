@@ -1,4 +1,4 @@
-Linux runnervmkvz8r 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:41:02 UTC 2026 aarch64 GNU/Linux
+Linux runnervm8av96 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:41:02 UTC 2026 aarch64 GNU/Linux
 --- /etc/os-release ---
 PRETTY_NAME="Ubuntu 26.04.1 LTS"
 NAME="Ubuntu"
