@@ -38,6 +38,8 @@ sg_error **sg_free_cpu_stats**(sg_cpu_stats {asterisk}__data__);
 
 These are the categories of data delivered by the cpu stats module: *sg_get_cpu_stats*() and *sg_get_cpu_stats_r*() deliver native cpu counters since the machine has been started, *sg_get_cpu_stats_diff*() and *sg_get_cpu_stats_diff_between*() deliver native cpu counters between two *sg_get_cpu_stats*() calls and *sg_get_cpu_percents_of*() and *sg_get_cpu_percents_r*() deliver correlated relative cpu counters (where total is 100%).
 
+When refreshing the statistics fails, *sg_get_cpu_stats_diff*() returns NULL and keeps the previously stored statistics, so the next successful call returns the difference over both intervals.
+
 .API Shortcut
 *sg_get_cpu_stats*::
 returns `sg_cpu_stats` {asterisk}, owned by libstatgrab (thread local)

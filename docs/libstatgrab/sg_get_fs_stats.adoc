@@ -40,6 +40,10 @@ The *sg_get_fs_stats* functions provide statistics of mounted file systems. Both
 
 The *sg_get_fs_stats*() and *sg_get_fs_stats_r*() functions deliver the file system statistics of the moment the function is called. The *sg_get_fs_stats_diff*() and *sg_get_fs_stats_diff_between*() deliver the difference between two calls of *sg_get_fs_stats*() or *sg_get_fs_stats_r*(), respectively.
 
+*sg_get_fs_stats_diff*() and *sg_get_fs_stats_diff_between*() pair the entries of both lists by device name, canonical device name and mount point and compute the difference of each pair. An entry occurring only in the current list is passed through as if it would have been compared to an entry with all statistic values set to 0; this implies, on the very first call *sg_get_fs_stats_diff*() returns the same as *sg_get_fs_stats*(). An entry occurring only in the previous list is dropped. Entries with the same key are paired in the order they appear.
+
+When refreshing the statistics fails, *sg_get_fs_stats_diff*() returns NULL and keeps the previously stored statistics, so the next successful call returns the difference over both intervals.
+
 .API Shortcut
 *sg_get_fs_stats*::
 returns `sg_fs_stats` {asterisk}, owned by libstatgrab (thread local)
