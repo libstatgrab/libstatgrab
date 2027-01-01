@@ -496,7 +496,7 @@ jobs:
           name: distfile
           path: dist
       - name: Build and test in NetBSD 11.1
-        uses: vmactions/netbsd-vm@v1.5.3
+        uses: vmactions/netbsd-vm@v1.5.4
         with:
           release: '11.1'
           usesh: true
@@ -526,7 +526,7 @@ jobs:
           name: distfile
           path: dist
       - name: Run -Wall -Werror build
-        uses: vmactions/netbsd-vm@v1.5.3
+        uses: vmactions/netbsd-vm@v1.5.4
         with:
           release: '11.1'
           usesh: true
@@ -950,7 +950,7 @@ jobs:
           name: distfile
           path: dist
       - name: Build and test in NetBSD 11.1 ${{ matrix.arch }}
-        uses: vmactions/netbsd-vm@v1.5.3
+        uses: vmactions/netbsd-vm@v1.5.4
         with:
           release: '11.1'
           arch: ${{ matrix.arch }}
@@ -986,7 +986,7 @@ jobs:
           name: distfile
           path: dist
       - name: Run -Wall -Werror build
-        uses: vmactions/netbsd-vm@v1.5.3
+        uses: vmactions/netbsd-vm@v1.5.4
         with:
           release: '11.1'
           arch: ${{ matrix.arch }}
