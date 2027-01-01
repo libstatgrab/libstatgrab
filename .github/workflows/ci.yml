@@ -414,7 +414,7 @@ jobs:
           path: dist
 
       - name: Boot ${{ matrix.os }} VM
-        uses: cross-platform-actions/action@v1.8.0
+        uses: cross-platform-actions/action@v1.9.0
         with:
           operating_system: ${{ matrix.os }}
           version: ${{ matrix.version }}
@@ -459,7 +459,7 @@ jobs:
           path: dist
 
       - name: Boot ${{ matrix.os }} VM
-        uses: cross-platform-actions/action@v1.8.0
+        uses: cross-platform-actions/action@v1.9.0
         with:
           operating_system: ${{ matrix.os }}
           version: ${{ matrix.version }}
@@ -788,7 +788,7 @@ jobs:
           name: distfile
           path: dist
       - name: Boot ${{ matrix.os }} VM
-        uses: cross-platform-actions/action@v1.8.0
+        uses: cross-platform-actions/action@v1.9.0
         with:
           operating_system: ${{ matrix.os }}
           version: ${{ matrix.version }}
@@ -826,7 +826,7 @@ jobs:
           name: distfile
           path: dist
       - name: Boot ${{ matrix.os }} VM
-        uses: cross-platform-actions/action@v1.8.0
+        uses: cross-platform-actions/action@v1.9.0
         with:
           operating_system: ${{ matrix.os }}
           version: ${{ matrix.version }}
